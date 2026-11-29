@@ -1,17 +1,70 @@
-Lauf gestartet 2026-11-28T08:29:59.579306+00:00
-Netzgeometrie: aktuell (jünger als eine Woche), übersprungen
-Ortsindex: 14593 Namen
+Lauf gestartet 2026-11-29T08:29:55.373285+00:00
+Netzgeometrie aus OpenStreetMap (Geofabrik) laden …
+   $ curl -4 -fsSL --retry 4 --retry-delay 15 -A Energie-Dashboard (github.com/hector-panzer/Energy-Germany-Dashbord) -o /home/runner/work/_temp/germany.osm.pbf https://download.geofabrik.de/europe/germany-latest.osm.pbf
+   geladen https://download.geofabrik.de/europe/germany-latest.osm.pbf: 4.89 GB
+   $ osmium tags-filter -O -o /home/runner/work/_temp/germany-power.osm.pbf /home/runner/work/_temp/germany.osm.pbf w/power=line,cable nwr/power=substation,plant
+   $ osmium export -O -f geojsonseq --add-unique-id=type_id -o /home/runner/work/_temp/germany-power.geojsonseq /home/runner/work/_temp/germany-power.osm.pbf
+  germany: +9206 Leitungen ≥220 kV, +26056 Leitungen 110 kV, +8395 Orte
+   $ curl -4 -fsSL --retry 4 --retry-delay 15 -A Energie-Dashboard (github.com/hector-panzer/Energy-Germany-Dashbord) -o /home/runner/work/_temp/netherlands.osm.pbf https://download.geofabrik.de/europe/netherlands-latest.osm.pbf
+   geladen https://download.geofabrik.de/europe/netherlands-latest.osm.pbf: 1.41 GB
+   $ osmium tags-filter -O -o /home/runner/work/_temp/netherlands-power.osm.pbf /home/runner/work/_temp/netherlands.osm.pbf w/power=line,cable nwr/power=substation,plant
+   $ osmium export -O -f geojsonseq --add-unique-id=type_id -o /home/runner/work/_temp/netherlands-power.geojsonseq /home/runner/work/_temp/netherlands-power.osm.pbf
+  netherlands: +919 Leitungen ≥220 kV, +0 Leitungen 110 kV, +1061 Orte
+   $ curl -4 -fsSL --retry 4 --retry-delay 15 -A Energie-Dashboard (github.com/hector-panzer/Energy-Germany-Dashbord) -o /home/runner/work/_temp/belgium.osm.pbf https://download.geofabrik.de/europe/belgium-latest.osm.pbf
+   geladen https://download.geofabrik.de/europe/belgium-latest.osm.pbf: 0.70 GB
+   $ osmium tags-filter -O -o /home/runner/work/_temp/belgium-power.osm.pbf /home/runner/work/_temp/belgium.osm.pbf w/power=line,cable nwr/power=substation,plant
+   $ osmium export -O -f geojsonseq --add-unique-id=type_id -o /home/runner/work/_temp/belgium-power.geojsonseq /home/runner/work/_temp/belgium-power.osm.pbf
+  belgium: +589 Leitungen ≥220 kV, +0 Leitungen 110 kV, +150 Orte
+   $ curl -4 -fsSL --retry 4 --retry-delay 15 -A Energie-Dashboard (github.com/hector-panzer/Energy-Germany-Dashbord) -o /home/runner/work/_temp/luxembourg.osm.pbf https://download.geofabrik.de/europe/luxembourg-latest.osm.pbf
+   geladen https://download.geofabrik.de/europe/luxembourg-latest.osm.pbf: 0.05 GB
+   $ osmium tags-filter -O -o /home/runner/work/_temp/luxembourg-power.osm.pbf /home/runner/work/_temp/luxembourg.osm.pbf w/power=line,cable nwr/power=substation,plant
+   $ osmium export -O -f geojsonseq --add-unique-id=type_id -o /home/runner/work/_temp/luxembourg-power.geojsonseq /home/runner/work/_temp/luxembourg-power.osm.pbf
+  luxembourg: +111 Leitungen ≥220 kV, +0 Leitungen 110 kV, +26 Orte
+   $ curl -4 -fsSL --retry 4 --retry-delay 15 -A Energie-Dashboard (github.com/hector-panzer/Energy-Germany-Dashbord) -o /home/runner/work/_temp/france.osm.pbf https://download.geofabrik.de/europe/france-latest.osm.pbf
+   geladen https://download.geofabrik.de/europe/france-latest.osm.pbf: 5.12 GB
+   $ osmium tags-filter -O -o /home/runner/work/_temp/france-power.osm.pbf /home/runner/work/_temp/france.osm.pbf w/power=line,cable nwr/power=substation,plant
+   $ osmium export -O -f geojsonseq --add-unique-id=type_id -o /home/runner/work/_temp/france-power.geojsonseq /home/runner/work/_temp/france-power.osm.pbf
+  france: +7895 Leitungen ≥220 kV, +0 Leitungen 110 kV, +1459 Orte
+   $ curl -4 -fsSL --retry 4 --retry-delay 15 -A Energie-Dashboard (github.com/hector-panzer/Energy-Germany-Dashbord) -o /home/runner/work/_temp/switzerland.osm.pbf https://download.geofabrik.de/europe/switzerland-latest.osm.pbf
+   geladen https://download.geofabrik.de/europe/switzerland-latest.osm.pbf: 0.55 GB
+   $ osmium tags-filter -O -o /home/runner/work/_temp/switzerland-power.osm.pbf /home/runner/work/_temp/switzerland.osm.pbf w/power=line,cable nwr/power=substation,plant
+   $ osmium export -O -f geojsonseq --add-unique-id=type_id -o /home/runner/work/_temp/switzerland-power.geojsonseq /home/runner/work/_temp/switzerland-power.osm.pbf
+  switzerland: +1411 Leitungen ≥220 kV, +0 Leitungen 110 kV, +474 Orte
+   $ curl -4 -fsSL --retry 4 --retry-delay 15 -A Energie-Dashboard (github.com/hector-panzer/Energy-Germany-Dashbord) -o /home/runner/work/_temp/austria.osm.pbf https://download.geofabrik.de/europe/austria-latest.osm.pbf
+   geladen https://download.geofabrik.de/europe/austria-latest.osm.pbf: 0.82 GB
+   $ osmium tags-filter -O -o /home/runner/work/_temp/austria-power.osm.pbf /home/runner/work/_temp/austria.osm.pbf w/power=line,cable nwr/power=substation,plant
+   $ osmium export -O -f geojsonseq --add-unique-id=type_id -o /home/runner/work/_temp/austria-power.geojsonseq /home/runner/work/_temp/austria-power.osm.pbf
+  austria: +1067 Leitungen ≥220 kV, +0 Leitungen 110 kV, +884 Orte
+   $ curl -4 -fsSL --retry 4 --retry-delay 15 -A Energie-Dashboard (github.com/hector-panzer/Energy-Germany-Dashbord) -o /home/runner/work/_temp/czech-republic.osm.pbf https://download.geofabrik.de/europe/czech-republic-latest.osm.pbf
+   geladen https://download.geofabrik.de/europe/czech-republic-latest.osm.pbf: 0.95 GB
+   $ osmium tags-filter -O -o /home/runner/work/_temp/czech-republic-power.osm.pbf /home/runner/work/_temp/czech-republic.osm.pbf w/power=line,cable nwr/power=substation,plant
+   $ osmium export -O -f geojsonseq --add-unique-id=type_id -o /home/runner/work/_temp/czech-republic-power.geojsonseq /home/runner/work/_temp/czech-republic-power.osm.pbf
+  czech-republic: +576 Leitungen ≥220 kV, +0 Leitungen 110 kV, +583 Orte
+   $ curl -4 -fsSL --retry 4 --retry-delay 15 -A Energie-Dashboard (github.com/hector-panzer/Energy-Germany-Dashbord) -o /home/runner/work/_temp/poland.osm.pbf https://download.geofabrik.de/europe/poland-latest.osm.pbf
+   geladen https://download.geofabrik.de/europe/poland-latest.osm.pbf: 2.12 GB
+   $ osmium tags-filter -O -o /home/runner/work/_temp/poland-power.osm.pbf /home/runner/work/_temp/poland.osm.pbf w/power=line,cable nwr/power=substation,plant
+   $ osmium export -O -f geojsonseq --add-unique-id=type_id -o /home/runner/work/_temp/poland-power.geojsonseq /home/runner/work/_temp/poland-power.osm.pbf
+  poland: +1881 Leitungen ≥220 kV, +0 Leitungen 110 kV, +709 Orte
+   $ curl -4 -fsSL --retry 4 --retry-delay 15 -A Energie-Dashboard (github.com/hector-panzer/Energy-Germany-Dashbord) -o /home/runner/work/_temp/denmark.osm.pbf https://download.geofabrik.de/europe/denmark-latest.osm.pbf
+   geladen https://download.geofabrik.de/europe/denmark-latest.osm.pbf: 0.50 GB
+   $ osmium tags-filter -O -o /home/runner/work/_temp/denmark-power.osm.pbf /home/runner/work/_temp/denmark.osm.pbf w/power=line,cable nwr/power=substation,plant
+   $ osmium export -O -f geojsonseq --add-unique-id=type_id -o /home/runner/work/_temp/denmark-power.geojsonseq /home/runner/work/_temp/denmark-power.osm.pbf
+  denmark: +585 Leitungen ≥220 kV, +0 Leitungen 110 kV, +296 Orte
+  gespeichert grid_hs.json: 1.37 MB
+  gespeichert grid_110.json: 1.42 MB
+  gespeichert orte.json: 0.88 MB
+Ortsindex: 14614 Namen
 JAO laden …
-  JAO 2026-11-21: 175 Viertelstunden-Einträge, 17 bindende Engpässe, 9 mit Kartenposition
   JAO 2026-11-22: 272 Viertelstunden-Einträge, 19 bindende Engpässe, 7 mit Kartenposition
   JAO 2026-11-23: 133 Viertelstunden-Einträge, 20 bindende Engpässe, 3 mit Kartenposition
   JAO 2026-11-24: 221 Viertelstunden-Einträge, 31 bindende Engpässe, 14 mit Kartenposition
   JAO 2026-11-25: 365 Viertelstunden-Einträge, 22 bindende Engpässe, 14 mit Kartenposition
   JAO 2026-11-26: 205 Viertelstunden-Einträge, 17 bindende Engpässe, 10 mit Kartenposition
   JAO 2026-11-27: 153 Viertelstunden-Einträge, 14 bindende Engpässe, 10 mit Kartenposition
+  JAO 2026-11-28: 408 Viertelstunden-Einträge, 37 bindende Engpässe, 20 mit Kartenposition
 Redispatch laden …
-  Redispatch 2026-11-21–2026-11-27: 530 Maßnahmen, Tage mit Daten: ['2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27']
-  gespeichert netze.json: 0.19 MB
+  Redispatch 2026-11-22–2026-11-28: 509 Maßnahmen, Tage mit Daten: ['2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28']
+  gespeichert netze.json: 0.20 MB
 
 == Redispatch: Zuordnung der Anlagen ==
   50H BASF Schwarzheide  ->  BASF Schwarzheide (51.48, 13.87)
@@ -29,15 +82,15 @@ Redispatch laden …
   50H InfraLeuna IKW  ->  Kraftwerk Leuna (51.32, 12.02)
   50H Leipzig Nord GuD  ->  Umspannwerk Leipzig C (51.3673, 12.3902)
   50H Neubrandenburg GuD  ->  Umspannwerk Neubrandenburg (53.5701, 13.28)
-  50H OWP Arcadis Ost 1  ->  Arcadis Ost 1 (54.8129, 13.6668)
+  50H OWP Arcadis Ost 1  ->  Arcadis Ost 1 (54.8142, 13.6689)
   50H OWP Arkona  ->  Arkona (54.7869, 14.0979)
   50H OWP Baltic Eagle  ->  Baltic Eagle (54.8326, 13.8383)
-  50H OWP Wikinger  ->  Wikinger (54.836, 14.0653)
+  50H OWP Wikinger  ->  Wikinger (54.8367, 14.0651)
   50H PV Witznitz  ->  Umspannwerk Energiepark Witznitz (51.1781, 12.4075)
   50H Rostock Marienehe  ->  Rostock Marienehe Power Plant (54.1278, 12.0838)
   50H UW Bertikow  ->  Umspannwerk Bertikow (53.2523, 13.9573)
   50H UW Putlitz  ->  Putlitz Süd (380kV) (53.2506, 12.1096)
-  50H UW Schönewalde  ->  UW Schönewalde (51.8286, 13.1572)
+  50H UW Schönewalde  ->  UW Schönewalde (51.8284, 13.1574)
   50H UW Wessin  ->  Umspannwerk Wessin (53.5721, 11.6985)
   50H UW Wustermark  ->  Umspannwerk Wustermark (52.5623, 12.9426)
   50H_AVA_CR_FOE  ->  Netzgebiet Avacon (Sachsen-Anhalt) (52.0, 11.6)
@@ -45,13 +98,10 @@ Redispatch laden …
   50H_AVA_CR_WK  ->  Netzgebiet Avacon (Sachsen-Anhalt) (52.0, 11.6)
   50H_AVA_CR_WOL  ->  Netzgebiet Avacon (Sachsen-Anhalt) (52.0, 11.6)
   50H_EDIS_CR_EH  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
-  50H_EDIS_CR_LHG  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
   50H_EDIS_CR_NHG_Nord  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
-  50H_EDIS_CR_SOW_Sued  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
   50H_EDIS_CR_SW  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
   50H_EDIS_CR_VIE_Nord  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
   50H_EDIS_CR_VIE_Sued  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
-  50H_EDIS_CR_WU_NORD  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
   50H_MNS_CR_ADB  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
   50H_MNS_CR_JSN  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
   50H_MNS_CR_KLM  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
@@ -62,23 +112,25 @@ Redispatch laden …
   50H_MNS_CR_PRL  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
   50H_MNS_CR_PUL  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
   50H_MNS_CR_RAG  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
-  50H_TEN_CR_M1_EI  ->  Netzgebiet TEN (Thüringen) (50.9, 11.0)
   50H_TEN_CR_M2_VIB  ->  Netzgebiet TEN (Thüringen) (50.9, 11.0)
   50H_TEN_CR_S1_ATF  ->  Netzgebiet TEN (Thüringen) (50.9, 11.0)
   50H_TEN_CR_S2_WD  ->  Netzgebiet TEN (Thüringen) (50.9, 11.0)
-  AMP_WESTNETZ_EMSLAND_CR_KONVENTIONELL  ->  Netzgebiet Westnetz Emsland (52.7, 7.35)
-  AMP_WESTNETZ_EMSLAND_CR_KWK  ->  Netzgebiet Westnetz Emsland (52.7, 7.35)
-  AMP_WESTNETZ_EMSLAND_CR_SONSTIGE_EE  ->  Netzgebiet Westnetz Emsland (52.7, 7.35)
-  AMP_WESTNETZ_EMSLAND_CR_WIND  ->  Netzgebiet Westnetz Emsland (52.7, 7.35)
-  AMP_WESTNETZ_NIKE_CR_SONSTIGE_EE  ->  — kein Ort —
-  AMP_WESTNETZ_NIKE_CR_WIND  ->  — kein Ort —
-  AMP_WESTNETZ_SAUERLAND_CR_WIND  ->  Netzgebiet Westnetz Sauerland (51.25, 8.2)
+  AVA Cluster Elsen  ->  Umspannwerk Elsen (51.7362, 8.7024)
   AVA Cluster Emden Ost  ->  Kraftwerk Emden (53.3412, 7.2059)
+  AVA Cluster Hardegsen T411 T412  ->  Hardegsen (51.6493, 9.8532)
+  AVA Cluster Hardegsen T413  ->  Hardegsen (51.6493, 9.8532)
+  AVA Cluster Helmstedt  ->  Umspannwerk Helmstedt (52.1999, 10.998)
+  AVA Cluster Lamspringe  ->  Umspannwerk Lamspringe (51.954, 9.989)
+  AVA Cluster Mehringen  ->  Mehringen (52.8329, 9.1581)
+  AVA Cluster Ohlensehlen  ->  Ohlensehlen (52.5639, 8.8954)
+  AVA Cluster Twistetal  ->  Umspannwerk Twistetal (51.3428, 8.9926)
   AVA Cluster Voslapp  ->  Voslapp (53.6057, 8.0861)
-  Boxberg (Standort)  ->  Kraftwerk Boxberg (51.4197, 14.5649)
+  AVA Cluster Vörden  ->  Vörden (51.8123, 9.2279)
+  AVA Cluster Würgassen  ->  Würgassen 380/220 kV (51.6415, 9.3883)
+  Boxberg (Standort)  ->  Kraftwerk Boxberg (51.4195, 14.5651)
   Börse  ->  — kein Ort —
   CHEMIEPARK_MARL_KRAFTWERKE  ->  Kraftwerk 3 Marl (51.6897, 7.0778)
-  Datteln_4  ->  Kraftwerk Datteln IV (51.6315, 7.3404)
+  Datteln_4  ->  Kraftwerk Datteln 4 (51.6316, 7.3406)
   Eltmann  ->  Heizkraftwerk Eltmann (49.9838, 10.6512)
   Emden 4 GT (KapRes)  ->  Kraftwerk Emden (53.3412, 7.2059)
   Emsland Block C  ->  Erdgaskraftwerk Emsland (52.4829, 7.3035)
@@ -92,9 +144,8 @@ Redispatch laden …
   GUD_HERNE_6  ->  Heizkraftwerk Herne (51.5503, 7.1873)
   Gebersdorf 1  ->  Heizkraftwerk Nürnberg-Gebersdorf (49.43, 11.01)
   Gebersdorf 2  ->  Heizkraftwerk Nürnberg-Gebersdorf (49.43, 11.01)
-  Gebersdorf GT  ->  Heizkraftwerk Nürnberg-Gebersdorf (49.43, 11.01)
   Grosskraftwerk Mannheim Block 6  ->  Großkraftwerk Mannheim (49.4437, 8.4974)
-  HAMMUENTROP_10  ->  Kraftwerke Hamm-Uentrop (51.68, 7.97)
+  Grosskraftwerk Mannheim Block 7  ->  Großkraftwerk Mannheim (49.4437, 8.4974)
   HAMMUENTROP_20  ->  Kraftwerke Hamm-Uentrop (51.68, 7.97)
   HERDECKE_H6  ->  Herdecke (51.4025, 7.411)
   HKW Aalen  ->  — kein Ort —
@@ -112,13 +163,13 @@ Redispatch laden …
   Kirchlengern GT 1 (KapRes)  ->  Kraftwerk Kirchlengern (52.1943, 8.6498)
   Knapsack 1  ->  Station Knapsack (50.8637, 6.8426)
   Kraftwerk Walheim GT D  ->  Kraftwerk Walheim (49.0195, 9.1554)
-  Kühtai 1 M1 (Uniper)  ->  Kühtai (Tirol) (47.21, 11.02)
   LAUSWARD_GUDF  ->  Kraftwerk Lausward (51.2222, 6.7318)
   Leitzach Pool  ->  Pumpspeicherkraftwerk Leitzach (47.874, 11.87)
   Lippendorf  ->  Kraftwerk Lippendorf (51.1814, 12.3749)
   NEURATH_F  ->  Kraftwerk Neurath BoA 2&3 (51.0361, 6.6325)
   NEURATH_G  ->  Kraftwerk Neurath BoA 2&3 (51.0361, 6.6325)
   NIEDERAUSSEM_G  ->  Kraftwerk Niederaußem (50.9929, 6.6694)
+  NIEDERAUSSEM_H  ->  Kraftwerk Niederaußem (50.9929, 6.6694)
   NIEDERAUSSEM_K  ->  Kraftwerk Niederaußem (50.9929, 6.6694)
   NIEHL-31-GUD  ->  Heizkraftwerk Köln-Niehl (50.975, 6.9871)
   NIEHL-II  ->  Heizkraftwerk Köln-Niehl (50.975, 6.9871)
@@ -134,16 +185,18 @@ Redispatch laden …
   ReserveKW Staudinger 5  ->  Kraftwerk Staudinger (50.0881, 8.9479)
   ReserveKW Zolling 5  ->  Kraftwerk Zolling (48.4549, 11.8022)
   Reservekraftwerk Altbach/Deizisau Block 1  ->  Heizkraftwerk Altbach/Deizisau (48.7186, 9.372)
+  Reservekraftwerk Heilbronn Block 5  ->  Heizkraftwerk Heilbronn (49.1751, 9.2071)
   Reservekraftwerk Heilbronn Block 7  ->  Heizkraftwerk Heilbronn (49.1751, 9.2071)
   Reservekraftwerk Rheinhafen-Dampfkraftwerk Karlsruhe Block 4  ->  Rheinhafen-Dampfkraftwerk (49.013, 8.3065)
+  Rheinhafen-Dampfkraftwerk Karlsruhe Block 8  ->  Rheinhafen-Dampfkraftwerk (49.013, 8.3065)
   Robert Frank 4 GT (KapRes)  ->  Kraftwerk Robert Frank (52.5472, 9.1138)
   Rostock Kohlekraftwerk  ->  Kraftwerk Rostock (54.1417, 12.1315)
   SHN Cluster Baltic Cable  ->  Baltic Cable, Lübeck-Herrenwyk (53.9, 10.8)
   STUMMHAFEN_10  ->  — kein Ort —
   SW München KW-Pool  ->  München Nord (48.181, 11.6393)
+  SWDU_HKW_3A  ->  — kein Ort —
   Schkopau  ->  Kraftwerk Schkopau (51.4, 11.95)
   Schwarze Pumpe (Standort)  ->  Kraftwerk Schwarze Pumpe (51.5344, 14.356)
-  Silz 1 (Uniper)  ->  Silz (Tirol) (47.27, 10.94)
   UPM Schongau HKW3  ->  Umspannwerk Schongau (47.8122, 10.8794)
   UW Büttel  ->  Umspannwerk Büttel (53.9161, 9.2347)
   UW Diele  ->  Diele (53.1258, 7.3107)
@@ -156,13 +209,12 @@ Redispatch laden …
   Würzburg GT 2  ->  — kein Ort —
   illwerke vkw AG  ->  Illwerke (Montafon, Vorarlberg) (47.07, 9.93)
 == Redispatch: ohne Ort (MWh im Zeitraum) ==
-     16053  STUMMHAFEN_10
-      2342  AMP_WESTNETZ_NIKE_CR_WIND
+      7329  STUMMHAFEN_10
       1972  GERSTEINW_F (KapRes)
        727  GERSTEINW_G (KapRes)
-        85  AMP_WESTNETZ_NIKE_CR_SONSTIGE_EE
-        42  HKW Aalen
-        24  Würzburg GT 2
+       118  Würzburg GT 2
+        74  SWDU_HKW_3A
+        70  HKW Aalen
 == JAO: Engpässe ohne Kartenposition ==
   Arad - Timisoara   (gelesen als ['Arad', 'Timisoara'])
   Etzersdorf - Kronsdorf 434A   (gelesen als ['Etzersdorf', 'Kronsdorf'])
@@ -170,24 +222,48 @@ Redispatch laden …
   Mikulowa PST1   (gelesen als ['Mikulowa PST1'])
   Nosovice - Varin   (gelesen als ['Nosovice', 'Varin'])
   Obersielach - Podlog 247   (gelesen als ['Obersielach', 'Podlog'])
+  PST Urechesti 400/220 1   (gelesen als ['Urechesti'])
   Paks - Perkata   (gelesen als ['Paks', 'Perkata'])
   Paroseni - Targu Jiu Nord   (gelesen als ['Paroseni', 'Targu Jiu'])
   Pehlin - Divaca   (gelesen als ['Pehlin', 'Divaca'])
   Resita - Timisoara c1   (gelesen als ['Resita', 'Timisoara'])
   V.Dur - Levice 1   (gelesen als ['Dur', 'Levice'])
 == JAO: Zuordnung ==
-  Mikulowa PST1  ->  []
-  Maasbracht - Oberzier 380 white  ->  ['380 kV Maasbracht', 'Station Oberzier']
-  PST Vierraden 441  ->  ['Umspannwerk Vierraden']
-  External Constraint DE_AL_export  ->  []
-  Ensdorf - Vigy VIGY2 S  ->  ['Umspannanlage Ensdorf', 'Poste électrique de Vigy']
   Altheim - Sittling 219  ->  ['Umspannwerk Altheim', 'Umspannwerk Sittling']
-  Ensdorf - Vigy VIGY1 N  ->  ['Umspannanlage Ensdorf', 'Poste électrique de Vigy']
-  External Constraint BE_AL_import  ->  []
-  PST Oberzier TR 442 E  ->  ['Station Oberzier']
-  Oberzier - Oberzier TR 441 E  ->  ['Station Oberzier']
-  Paroseni - Targu Jiu Nord  ->  []
+  Y-Altheim (-Simbach - St. Peter) 234/230  ->  ['Umspannwerk Altheim']
+  Muehleberg Trafo TA01 Y  ->  ['Mühleberg']
+  Altheim - Sittling 220  ->  ['Umspannwerk Altheim', 'Umspannwerk Sittling']
+  Mikulowa PST1  ->  []
+  Doel - Zandvliet 380.25  ->  ['Doel 380', 'Zandvliet']
+  Rilland - Zandvliet 380 Grey/29  ->  ['380 kV Rilland', 'Zandvliet']
+  Daxlanden - Maximiliansau ge  ->  ['Karlsruhe-Daxlanden', 'Umspannwerk Maximiliansau']
+  Resita - Timisoara c1  ->  []
+  Pehlin - Divaca  ->  []
+  Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
+  Y-Oberzier (-Paffendorf - Sechtem) SECHTM N  ->  ['Station Oberzier']
+  External Constraint PL_SE4_SwePol_export  ->  []
+  Resita - Timisoara c1  ->  []
+  Y-Oberzier (-Paffendorf - Sechtem) SECHTM N  ->  ['Station Oberzier']
   Krimpen a/d IJssel - Geertruidenberg 380 Wit  ->  ['380 kV Krimpen a/d IJssel', '380 kV Geertruidenberg']
+  Avelgem - Avelin 380.80  ->  ['Avelgem', 'Poste électrique d’Avelin']
+  External Constraint BE_AL_export  ->  []
+  External Constraint DE_AL_import  ->  []
+  Maasbracht - Oberzier 380 white  ->  ['380 kV Maasbracht', 'Station Oberzier']
+  External Constraint NL_NO2_NorNed_import  ->  []
+  External Constraint DE_NO2_BigHub_import  ->  []
+  External Constraint PL_LT_BigHub_import  ->  []
+  Avelgem - Avelin 380.80  ->  ['Avelgem', 'Poste électrique d’Avelin']
+  Sottrum Transformer T421  ->  ['Sottrum']
+  Resita - Timisoara c1  ->  []
   Brunsbuettel - Buettel BUTL GN  ->  ['Umspannwerk Brunsbüttel (TenneT)', 'Umspannwerk Büttel']
-  Diele - Meeden SCHWARZ  ->  ['Diele', '380 kV Meeden']
-Fertig in 40 s
+  External Constraint DE_DK2_BigHub_export  ->  []
+  Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
+  Buettel - Wilster/W WILW RT  ->  ['Umspannwerk Büttel', 'Umspannwerk Wilster']
+  Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
+  Resita - Timisoara c1  ->  []
+  External Constraint NL_DK1_COBRA_export  ->  []
+  External Constraint NL_DK1_COBRA_import  ->  []
+  Nosovice - Varin  ->  []
+  PST Urechesti 400/220 1  ->  []
+  Handewitt - Schuby/W HAND GE  ->  ['Umspannwerk Handewitt', 'Schuby/West']
+Fertig in 8955 s
