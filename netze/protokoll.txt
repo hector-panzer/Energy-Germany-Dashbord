@@ -1,17 +1,20 @@
-Lauf gestartet 2026-11-30T09:06:46.687409+00:00
+Lauf gestartet 2026-12-01T10:13:21.886136+00:00
 Netzgeometrie: aktuell (jünger als eine Woche), übersprungen
 Ortsindex: 14614 Namen
 JAO laden …
-  JAO 2026-11-23: 133 Viertelstunden-Einträge, 20 bindende Engpässe, 3 mit Kartenposition
-  JAO 2026-11-24: 221 Viertelstunden-Einträge, 31 bindende Engpässe, 14 mit Kartenposition
-  JAO 2026-11-25: 365 Viertelstunden-Einträge, 22 bindende Engpässe, 14 mit Kartenposition
-  JAO 2026-11-26: 205 Viertelstunden-Einträge, 17 bindende Engpässe, 10 mit Kartenposition
+  JAO shadowPrices 2026-11-24: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='publicationtool.jao.eu', port=443): Read timed out. (read timeout=120)"))
+  JAO shadowPrices 2026-11-25: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='publicationtool.jao.eu', port=443): Read timed out. (read timeout=120)"))
+  JAO shadowPrices 2026-11-26: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='publicationtool.jao.eu', port=443): Read timed out. (read timeout=120)"))
   JAO 2026-11-27: 153 Viertelstunden-Einträge, 14 bindende Engpässe, 10 mit Kartenposition
   JAO 2026-11-28: 408 Viertelstunden-Einträge, 37 bindende Engpässe, 20 mit Kartenposition
   JAO 2026-11-29: 281 Viertelstunden-Einträge, 29 bindende Engpässe, 18 mit Kartenposition
+  JAO maxExchanges 2026-11-30: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='publicationtool.jao.eu', port=443): Read timed out. (read timeout=120)"))
+  JAO scheduledExchanges 2026-11-30: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='publicationtool.jao.eu', port=443): Read timed out. (read timeout=120)"))
+  JAO priceSpread 2026-11-30: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='publicationtool.jao.eu', port=443): Read timed out. (read timeout=120)"))
+  JAO 2026-11-30: 243 Viertelstunden-Einträge, 16 bindende Engpässe, 9 mit Kartenposition
 Redispatch laden …
-  Redispatch 2026-11-23–2026-11-29: 556 Maßnahmen, Tage mit Daten: ['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29']
-  gespeichert netze.json: 0.20 MB
+  Redispatch 2026-11-24–2026-11-30: 519 Maßnahmen, Tage mit Daten: ['2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30']
+  gespeichert netze.json: 0.19 MB
 
 == Redispatch: Zuordnung der Anlagen ==
   50H BASF Schwarzheide  ->  BASF Schwarzheide (51.48, 13.87)
@@ -26,34 +29,17 @@ Redispatch laden …
   50H OWP Arcadis Ost 1  ->  Arcadis Ost 1 (54.8142, 13.6689)
   50H OWP Arkona  ->  Arkona (54.7869, 14.0979)
   50H OWP Baltic Eagle  ->  Baltic Eagle (54.8326, 13.8383)
-  50H OWP Wikinger  ->  Wikinger (54.8367, 14.0651)
   50H OWP Windanker  ->  Windanker (54.8949, 14.0204)
   50H PV Witznitz  ->  Umspannwerk Energiepark Witznitz (51.1781, 12.4075)
   50H Rostock Marienehe  ->  Rostock Marienehe Power Plant (54.1278, 12.0838)
   50H UW Bertikow  ->  Umspannwerk Bertikow (53.2523, 13.9573)
   50H UW Putlitz  ->  Putlitz Süd (380kV) (53.2506, 12.1096)
   50H UW Schönewalde  ->  UW Schönewalde (51.8284, 13.1574)
-  50H UW Wessin  ->  Umspannwerk Wessin (53.5721, 11.6985)
   50H UW Wustermark  ->  Umspannwerk Wustermark (52.5623, 12.9426)
-  50H_AVA_CR_WK  ->  Netzgebiet Avacon (Sachsen-Anhalt) (52.0, 11.6)
-  50H_AVA_CR_WOL  ->  Netzgebiet Avacon (Sachsen-Anhalt) (52.0, 11.6)
-  50H_EDIS_CR_NHG_Nord  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
-  50H_EDIS_CR_SW  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
-  50H_EDIS_CR_VIE_Nord  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
-  50H_EDIS_CR_VIE_Sued  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
-  50H_MNS_CR_ADB  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
-  50H_MNS_CR_JSN  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
-  50H_MNS_CR_KLM  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
   50H_MNS_CR_LAU_Nord  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
   50H_MNS_CR_LAU_Sued  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
-  50H_MNS_CR_MA_Nord  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
-  50H_MNS_CR_MA_Sued  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
-  50H_MNS_CR_PRL  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
-  50H_MNS_CR_PUL  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
-  50H_MNS_CR_RAG  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
   50H_TEN_CR_M2_VIB  ->  Netzgebiet TEN (Thüringen) (50.9, 11.0)
   50H_TEN_CR_S1_ATF  ->  Netzgebiet TEN (Thüringen) (50.9, 11.0)
-  50H_TEN_CR_S2_WD  ->  Netzgebiet TEN (Thüringen) (50.9, 11.0)
   AVA Cluster Borken T411 T413  ->  Station Borken (51.8394, 6.8796)
   AVA Cluster Elsen  ->  Umspannwerk Elsen (51.7362, 8.7024)
   AVA Cluster Emden Ost  ->  Kraftwerk Emden (53.3412, 7.2059)
@@ -73,15 +59,14 @@ Redispatch laden …
   Datteln_4  ->  Kraftwerk Datteln 4 (51.6316, 7.3406)
   Eltmann  ->  Heizkraftwerk Eltmann (49.9838, 10.6512)
   Emden 4 GT (KapRes)  ->  Kraftwerk Emden (53.3412, 7.2059)
+  Emsland Block B  ->  Erdgaskraftwerk Emsland (52.4829, 7.3035)
   Emsland Block C  ->  Erdgaskraftwerk Emsland (52.4829, 7.3035)
   Emsland Block D  ->  Erdgaskraftwerk Emsland (52.4829, 7.3035)
   Erzhausen 1  ->  Erzhausen (51.8975, 9.9237)
   Erzhausen 2  ->  Erzhausen (51.8975, 9.9237)
   Erzhausen 3  ->  Erzhausen (51.8975, 9.9237)
   Erzhausen 4  ->  Erzhausen (51.8975, 9.9237)
-  GERSTEINW_F (KapRes)  ->  — kein Ort —
   GERSTEINW_G (KapRes)  ->  — kein Ort —
-  GUD_HERNE_6  ->  Heizkraftwerk Herne (51.5503, 7.1873)
   Gebersdorf 1  ->  Heizkraftwerk Nürnberg-Gebersdorf (49.43, 11.01)
   Gebersdorf 2  ->  Heizkraftwerk Nürnberg-Gebersdorf (49.43, 11.01)
   Gebersdorf GT  ->  Heizkraftwerk Nürnberg-Gebersdorf (49.43, 11.01)
@@ -94,7 +79,6 @@ Redispatch laden …
   Hannover-Linden GuD  ->  Heizkraftwerk Hannover-Linden (52.36, 9.71)
   Heizkraftwerk Altbach/Deizisau GT C  ->  Heizkraftwerk Altbach/Deizisau (48.7186, 9.372)
   Heizkraftwerk Altbach/Deizisau GT E  ->  Heizkraftwerk Altbach/Deizisau (48.7186, 9.372)
-  Heizkraftwerk_Pforzheim  ->  Heizkraftwerk Pforzheim (48.8974, 8.7248)
   Irsching 4  ->  Umspannwerk Irsching (48.7641, 11.5833)
   Irsching 5  ->  Umspannwerk Irsching (48.7641, 11.5833)
   Jänschwalde (Standort)  ->  Kraftwerk Jänschwalde (51.8354, 14.4599)
@@ -119,7 +103,7 @@ Redispatch laden …
   Netzreservekraftwerk GTKW-DA-POOL  ->  Gasturbinen Darmstadt (49.87, 8.65)
   Netzreservekraftwerk KMW 2 DT  ->  Kraftwerke Mainz-Wiesbaden (50.02, 8.25)
   OWP Nordergründe  ->  Nordergründe (53.8357, 8.1672)
-  ReserveKW Ingolstadt 3  ->  Kraftwerk Ingolstadt (48.7628, 11.5031)
+  Reisach  ->  Umspannwerk Reisach (49.5302, 12.2848)
   ReserveKW Ingolstadt 4  ->  Kraftwerk Ingolstadt (48.7628, 11.5031)
   ReserveKW Plattling  ->  Kraftwerk Plattling (48.8005, 12.8679)
   ReserveKW Staudinger 4  ->  Kraftwerk Staudinger (50.0881, 8.9479)
@@ -143,6 +127,7 @@ Redispatch laden …
   UW Diele  ->  Diele (53.1258, 7.3107)
   UW Dörpen-West  ->  Dörpen (52.9806, 7.3652)
   UW Emden-Ost  ->  Kraftwerk Emden (53.3412, 7.2059)
+  UW Garrel-Ost alpha  ->  Garrel (52.9642, 8.0272)
   WALSUM_10  ->  Umspannwerk Walsum (51.5262, 6.7109)
   WEISWEILERVGT_H3  ->  Kraftwerk Weisweiler (50.84, 6.32)
   WEISWEILER_G  ->  Kraftwerk Weisweiler (50.8365, 6.321)
@@ -152,52 +137,34 @@ Redispatch laden …
   illwerke vkw AG  ->  Illwerke (Montafon, Vorarlberg) (47.07, 9.93)
 == Redispatch: ohne Ort (MWh im Zeitraum) ==
       4048  STUMMHAFEN_10
-      1972  GERSTEINW_F (KapRes)
-       727  GERSTEINW_G (KapRes)
        458  Würzburg GT 2
+        85  GERSTEINW_G (KapRes)
         74  SWDU_HKW_3A
         37  HKW Aalen
 == JAO: Engpässe ohne Kartenposition ==
   Bickigen Trafo T08-TA2 (Primaerwicklung) X   (gelesen als ['Bickigen    -TA2'])
-  Etzersdorf - Kronsdorf 434A   (gelesen als ['Etzersdorf', 'Kronsdorf'])
   Isaccea - Vulcanesti   (gelesen als ['Isaccea', 'Vulcanesti'])
   Mikulowa PST1   (gelesen als ['Mikulowa PST1'])
   Nosovice - Varin   (gelesen als ['Nosovice', 'Varin'])
-  Obersielach - Podlog 247   (gelesen als ['Obersielach', 'Podlog'])
   PST Urechesti 400/220 1   (gelesen als ['Urechesti'])
-  Paks - Perkata   (gelesen als ['Paks', 'Perkata'])
   Paroseni - Targu Jiu Nord   (gelesen als ['Paroseni', 'Targu Jiu'])
   Pehlin - Divaca   (gelesen als ['Pehlin', 'Divaca'])
   Resita - Timisoara c1   (gelesen als ['Resita', 'Timisoara'])
-  V.Dur - Levice 1   (gelesen als ['Dur', 'Levice'])
 == JAO: Zuordnung ==
-  Bickigen Trafo T08-TA2 (Primaerwicklung) X  ->  []
-  External Constraint PL_SE4_SwePol_import  ->  []
+  Resita - Timisoara c1  ->  []
+  Maasbracht - Oberzier 380 white  ->  ['380 kV Maasbracht', 'Station Oberzier']
+  Isaccea - Vulcanesti  ->  []
+  Mikulowa PST1  ->  []
+  External Constraint BE_AL_import  ->  []
+  Mecklar - Eisenach 450  ->  ['Umspannwerk Mecklar 380kV', 'Umspannwerk Eisenach']
+  Krimpen a/d IJssel - Geertruidenberg 380 Wit  ->  ['380 kV Krimpen a/d IJssel', '380 kV Geertruidenberg']
+  External Constraint DE_AL_export  ->  []
+  Maasbracht - Oberzier 380 white  ->  ['380 kV Maasbracht', 'Station Oberzier']
+  Altheim - Sittling 219  ->  ['Umspannwerk Altheim', 'Umspannwerk Sittling']
+  Mecklar - Eisenach 450  ->  ['Umspannwerk Mecklar 380kV', 'Umspannwerk Eisenach']
+  Duernrohr 1 - Etzersdorf 434B  ->  ['Umspannwerk Dürnrohr', 'Schaltwerk Etzersdorf']
   Daxlanden - Maximiliansau ge  ->  ['Karlsruhe-Daxlanden', 'Umspannwerk Maximiliansau']
   Wielopole - Nosovice  ->  ['Stacja elektroenergetyczna 400/220/110kV „SE Wielopole”', 'Nošovice']
-  Resita - Timisoara c1  ->  []
-  Y-Altheim (-Simbach - St. Peter) 234/230  ->  ['Umspannwerk Altheim']
-  Resita - Timisoara c1  ->  []
-  Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
-  Resita - Timisoara c1  ->  []
-  Sottrum Transformer T421  ->  ['Sottrum']
-  Resita - Timisoara c1  ->  []
-  Y-Oberzier (-Paffendorf - Sechtem) SECHTM N  ->  ['Station Oberzier']
-  Nosovice - Wielopole  ->  ['Nošovice', 'Stacja elektroenergetyczna 400/220/110kV „SE Wielopole”']
-  Muehleberg Trafo TA01 Y  ->  ['Mühleberg']
-  Duernrohr 1 - Etzersdorf 434B  ->  ['Umspannwerk Dürnrohr', 'Schaltwerk Etzersdorf']
-  External Constraint DE_AL_import  ->  []
-  Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
-  Maasbracht - Van Eyck 380 White/28  ->  ['380 kV Maasbracht', 'Elia Van Eyck']
-  External Constraint BE_AL_export  ->  []
-  PST Van Eyck 1  ->  ['Elia Van Eyck']
   External Constraint PL_LT_BigHub_export  ->  []
-  Maasbracht - Oberzier 380 white  ->  ['380 kV Maasbracht', 'Station Oberzier']
-  Krimpen a/d IJssel - Geertruidenberg 380 Wit  ->  ['380 kV Krimpen a/d IJssel', '380 kV Geertruidenberg']
   External Constraint NL_DK1_COBRA_export  ->  []
-  Rilland - Zandvliet 380 Grey/29  ->  ['380 kV Rilland', 'Zandvliet']
-  PST Van Eyck 2  ->  ['Elia Van Eyck']
-  PST Gronau TR 441 E  ->  ['Station Gronau']
-  Diele - Meeden SCHWARZ  ->  ['Diele', '380 kV Meeden']
-  External Constraint BE_AL_import  ->  []
-Fertig in 43 s
+Fertig in 1344 s
