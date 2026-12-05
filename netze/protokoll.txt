@@ -1,17 +1,17 @@
-Lauf gestartet 2026-12-04T08:51:30.857832+00:00
+Lauf gestartet 2026-12-05T08:31:53.071358+00:00
 Netzgeometrie: aktuell (jünger als eine Woche), übersprungen
 Ortsindex: 14614 Namen
 JAO laden …
-  JAO 2026-11-27: 153 Viertelstunden-Einträge, 14 bindende Engpässe, 10 mit Kartenposition
   JAO 2026-11-28: 408 Viertelstunden-Einträge, 37 bindende Engpässe, 20 mit Kartenposition
   JAO 2026-11-29: 281 Viertelstunden-Einträge, 29 bindende Engpässe, 18 mit Kartenposition
   JAO 2026-11-30: 243 Viertelstunden-Einträge, 16 bindende Engpässe, 9 mit Kartenposition
   JAO 2026-12-01: 402 Viertelstunden-Einträge, 21 bindende Engpässe, 13 mit Kartenposition
   JAO 2026-12-02: 467 Viertelstunden-Einträge, 23 bindende Engpässe, 12 mit Kartenposition
   JAO 2026-12-03: 370 Viertelstunden-Einträge, 19 bindende Engpässe, 8 mit Kartenposition
+  JAO 2026-12-04: 190 Viertelstunden-Einträge, 16 bindende Engpässe, 9 mit Kartenposition
 Redispatch laden …
-  Redispatch 2026-11-27–2026-12-03: 690 Maßnahmen, Tage mit Daten: ['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03']
-  gespeichert netze.json: 0.21 MB
+  Redispatch 2026-11-28–2026-12-04: 680 Maßnahmen, Tage mit Daten: ['2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04']
+  gespeichert netze.json: 0.20 MB
 
 == Redispatch: Zuordnung der Anlagen ==
   50H Berlin Lichterfelde  ->  Heizkraftwerk Lichterfelde (52.4253, 13.3097)
@@ -66,8 +66,6 @@ Redispatch laden …
   Emsland Block D  ->  Erdgaskraftwerk Emsland (52.4829, 7.3035)
   Erzhausen 1  ->  Erzhausen (51.8975, 9.9237)
   Erzhausen 2  ->  Erzhausen (51.8975, 9.9237)
-  Erzhausen 3  ->  Erzhausen (51.8975, 9.9237)
-  Erzhausen 4  ->  Erzhausen (51.8975, 9.9237)
   GERSTEINW_G (KapRes)  ->  — kein Ort —
   Gebersdorf 1  ->  Heizkraftwerk Nürnberg-Gebersdorf (49.43, 11.01)
   Gebersdorf 2  ->  Heizkraftwerk Nürnberg-Gebersdorf (49.43, 11.01)
@@ -119,7 +117,6 @@ Redispatch laden …
   Rheinhafen-Dampfkraftwerk Karlsruhe Block 8  ->  Rheinhafen-Dampfkraftwerk (49.013, 8.3065)
   Robert Frank 4 GT (KapRes)  ->  Kraftwerk Robert Frank (52.5472, 9.1138)
   Rostock Kohlekraftwerk  ->  Kraftwerk Rostock (54.1417, 12.1315)
-  SHN Cluster Baltic Cable  ->  Baltic Cable, Lübeck-Herrenwyk (53.9, 10.8)
   SHN Cluster Brunsbüttel  ->  Umspannwerk Brunsbüttel (TenneT) (53.8967, 9.2012)
   SHN Cluster Heide West T411 T412  ->  Umspannwerk Heide (Holstein) (54.19, 9.08)
   SHN Cluster Heide West T413  ->  Umspannwerk Heide (Holstein) (54.19, 9.08)
@@ -154,7 +151,7 @@ Redispatch laden …
 == Redispatch: ohne Ort (MWh im Zeitraum) ==
       6294  STUMMHAFEN_10
       2207  GERSTEINW_G (KapRes)
-       474  Würzburg GT 2
+       450  Würzburg GT 2
        407  WP Schafflund
        100  EE Niedersachsen
         74  SWDU_HKW_3A
@@ -169,24 +166,22 @@ Redispatch laden …
   Paroseni - Targu Jiu Nord   (gelesen als ['Paroseni', 'Targu Jiu'])
   Pehlin - Divaca   (gelesen als ['Pehlin', 'Divaca'])
   Resita - Timisoara c1   (gelesen als ['Resita', 'Timisoara'])
+  V.Dur - Levice 1   (gelesen als ['Dur', 'Levice'])
 == JAO: Zuordnung ==
   Ensdorf - Vigy VIGY2 S  ->  ['Umspannanlage Ensdorf', 'Poste électrique de Vigy']
-  Ensdorf - Vigy VIGY1 N  ->  ['Umspannanlage Ensdorf', 'Poste électrique de Vigy']
-  External Constraint PL_SE4_SwePol_export  ->  []
-  Resita - Timisoara c1  ->  []
-  External Constraint PL_LT_BigHub_export  ->  []
-  Nosovice - Varin  ->  []
-  Isaccea - Vulcanesti  ->  []
-  External Constraint DE_NO2_BigHub_export  ->  []
-  External Constraint BE_AL_import  ->  []
-  Altheim - Sittling 219  ->  ['Umspannwerk Altheim', 'Umspannwerk Sittling']
+  Westtirol 1 - Westtirol 2 WTRHU41  ->  ['APG Umspannwerk Westtirol']
+  Y-Oberzier (-Paffendorf - Sechtem) SECHTM N  ->  ['Station Oberzier']
   External Constraint DE_AL_export  ->  []
+  External Constraint BE_AL_import  ->  []
   Ensdorf - Vigy VIGY2 S  ->  ['Umspannanlage Ensdorf', 'Poste électrique de Vigy']
   Maasbracht - Oberzier 380 white  ->  ['380 kV Maasbracht', 'Station Oberzier']
-  Paroseni - Targu Jiu Nord  ->  []
-  Altheim - Sittling 220  ->  ['Umspannwerk Altheim', 'Umspannwerk Sittling']
-  PST Roehrsdorf 442  ->  ['Umspannwerk Röhrsdorf']
+  External Constraint DE_NO2_BigHub_export  ->  []
+  PST Vierraden 441  ->  ['Umspannwerk Vierraden']
+  PST Gronau TR 441 E  ->  ['Station Gronau']
+  Westtirol 1 - Westtirol 2 WTRHU41  ->  ['APG Umspannwerk Westtirol']
+  L 400kV N0 2 CREYS-ST-VULBAS-OUEST  ->  ['Poste électrique de Creys-Malville']
   External Constraint NL_DK1_COBRA_import  ->  []
-  External Constraint NL_DK1_COBRA_export  ->  []
-  Diele - Meeden SCHWARZ  ->  ['Diele', '380 kV Meeden']
-Fertig in 74 s
+  External Constraint PL_SE4_SwePol_export  ->  []
+  V.Dur - Levice 1  ->  []
+  External Constraint DE_DK2_BigHub_export  ->  []
+Fertig in 42 s
