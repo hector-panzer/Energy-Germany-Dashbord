@@ -1,16 +1,16 @@
-Lauf gestartet 2026-12-11T09:26:37.016643+00:00
+Lauf gestartet 2026-12-12T09:00:54.297273+00:00
 Netzgeometrie: aktuell (jünger als eine Woche), übersprungen
 Ortsindex: 14710 Namen
 JAO laden …
-  JAO 2026-12-04: 190 Viertelstunden-Einträge, 16 bindende Engpässe, 9 mit Kartenposition
   JAO 2026-12-05: 397 Viertelstunden-Einträge, 17 bindende Engpässe, 6 mit Kartenposition
   JAO 2026-12-06: 508 Viertelstunden-Einträge, 24 bindende Engpässe, 13 mit Kartenposition
   JAO 2026-12-07: 418 Viertelstunden-Einträge, 32 bindende Engpässe, 18 mit Kartenposition
   JAO 2026-12-08: 318 Viertelstunden-Einträge, 26 bindende Engpässe, 11 mit Kartenposition
   JAO 2026-12-09: 680 Viertelstunden-Einträge, 41 bindende Engpässe, 17 mit Kartenposition
   JAO 2026-12-10: 367 Viertelstunden-Einträge, 15 bindende Engpässe, 7 mit Kartenposition
+  JAO 2026-12-11: 339 Viertelstunden-Einträge, 17 bindende Engpässe, 9 mit Kartenposition
 Redispatch laden …
-  Redispatch 2026-12-04–2026-12-10: 498 Maßnahmen, Tage mit Daten: ['2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10']
+  Redispatch 2026-12-05–2026-12-11: 573 Maßnahmen, Tage mit Daten: ['2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11']
   gespeichert netze.json: 0.20 MB
 
 == Redispatch: Zuordnung der Anlagen ==
@@ -25,6 +25,7 @@ Redispatch laden …
   50H Stralsund BHKW+PtH  ->  Umformerwerk Stralsund (54.2864, 13.0903)
   50H UW Schönewalde  ->  UW Schönewalde (51.8286, 13.1572)
   50H_AVA_CR_FOE  ->  Netzgebiet Avacon (Sachsen-Anhalt) (52.0, 11.6)
+  50H_AVA_CR_WOL  ->  Netzgebiet Avacon (Sachsen-Anhalt) (52.0, 11.6)
   50H_MNS_CR_KLM  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
   50H_MNS_CR_LAU_Nord  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
   50H_MNS_CR_LAU_Sued  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
@@ -53,6 +54,7 @@ Redispatch laden …
   GUD_HERNE_6  ->  Heizkraftwerk Herne (51.5503, 7.1873)
   Gebersdorf 1  ->  Heizkraftwerk Nürnberg-Gebersdorf (49.43, 11.01)
   Gebersdorf 2  ->  Heizkraftwerk Nürnberg-Gebersdorf (49.43, 11.01)
+  Grosskraftwerk Mannheim Block 6  ->  Großkraftwerk Mannheim (49.4437, 8.4974)
   Grosskraftwerk Mannheim Block 8  ->  Großkraftwerk Mannheim (49.4437, 8.4974)
   HAMMUENTROP_10  ->  Kraftwerke Hamm-Uentrop (51.68, 7.97)
   HAMMUENTROP_20  ->  Kraftwerke Hamm-Uentrop (51.68, 7.97)
@@ -61,6 +63,7 @@ Redispatch laden …
   Hannover-Linden GuD  ->  Heizkraftwerk Hannover-Linden (52.36, 9.71)
   Heizkraftwerk Altbach/Deizisau GT A  ->  Heizkraftwerk Altbach/Deizisau (48.7186, 9.372)
   Heizkraftwerk Altbach/Deizisau GT E  ->  Heizkraftwerk Altbach/Deizisau (48.7186, 9.372)
+  Irsching 4  ->  Umspannwerk Irsching (48.7641, 11.5833)
   Irsching 5  ->  Umspannwerk Irsching (48.7641, 11.5833)
   Itzehoe  ->  Itzehoe/West (53.9675, 9.4491)
   Jänschwalde (Standort)  ->  Kraftwerk Jänschwalde (51.8354, 14.4599)
@@ -140,6 +143,7 @@ Redispatch laden …
   Mikulowa PST1   (gelesen als ['Mikulowa PST1'])
   Neusiedl - Gyoer 246B   (gelesen als ['Neusiedl', 'Gyoer'])
   Nosovice - Varin   (gelesen als ['Nosovice', 'Varin'])
+  Paks - Sandorfalva   (gelesen als ['Paks', 'Sandorfalva'])
   Paroseni - Targu Jiu Nord   (gelesen als ['Paroseni', 'Targu Jiu'])
   Portile de Fier - Resita c1   (gelesen als ['Portile de Fier', 'Resita'])
   Resita - Timisoara c1   (gelesen als ['Resita', 'Timisoara'])
@@ -148,19 +152,21 @@ Redispatch laden …
   V.Kapusany - Mukachevo (WPS)   (gelesen als ['Kapusany', 'Mukachevo'])
   Wien Suedost - Gyoer 245   (gelesen als ['Wien Suedost', 'Gyoer'])
 == JAO: Zuordnung ==
-  Neusiedl - Wien Suedost 246A  ->  ['Umspannwerk Neusiedl', 'Umspannwerk Wien Südost']
   Altheim - Sittling 219  ->  ['Umspannwerk Altheim', 'Umspannwerk Sittling']
   Altheim - Sittling 220  ->  ['Umspannwerk Altheim', 'Umspannwerk Sittling']
   TR Rosiori 400/220 1  ->  []
-  Levice - God  ->  []
-  V.Dur - Levice 1  ->  []
-  External Constraint PL_LT_BigHub_export  ->  []
   Mikulowa PST1  ->  []
+  V.Dur - Levice 1  ->  []
   Nosovice - Varin  ->  []
-  V.Kapusany - Mukachevo (WPS)  ->  []
-  L 400kV N0 2 CREYS-ST-VULBAS-OUEST  ->  ['Poste électrique de Creys-Malville']
-  Sottrum Transformer T421  ->  ['Sottrum']
+  Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
+  Wielopole - Nosovice  ->  ['Stacja elektroenergetyczna 400/220/110kV „SE Wielopole”', 'Nošovice']
+  Krimpen a/d IJssel - Geertruidenberg 380 Wit  ->  ['380 kV Krimpen a/d IJssel', '380 kV Geertruidenberg']
+  Paks - Sandorfalva  ->  []
+  Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
   Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
   External Constraint DE_AL_import  ->  []
-  Maasbracht - Oberzier 380 white  ->  ['380 kV Maasbracht', 'Station Oberzier']
-Fertig in 39 s
+  Levice - God  ->  []
+  Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
+  V.Kapusany - Mukachevo (WPS)  ->  []
+  Rilland - Zandvliet 380 Grey/29  ->  ['380 kV Rilland', 'Zandvliet']
+Fertig in 46 s
