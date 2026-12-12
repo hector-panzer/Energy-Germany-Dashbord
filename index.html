@@ -100,7 +100,8 @@ html, body { margin: 0; }
 .ed .mixrow { margin-top: 12px; }
 .ed .mixhead { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
 .ed .mixhead span { color: var(--ink2); }
-.ed .mixrow .ed-segbar { margin: 4px 0 4px; }
+.ed .mixrow .ed-tip .hint { font-size: 11px; color: var(--muted); margin: -2px 0 4px; }
+.ed-segbar { margin: 4px 0 4px; }
 .ed .mixnote { font-size: 13px; color: var(--ink2); }
 .ed-segbar { display: flex; gap: 2px; height: 28px; margin: 10px 0 6px; }
 .ed-segbar div { border-radius: 4px; color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; padding-left: 6px; overflow: hidden; white-space: nowrap; min-width: 0; }
@@ -324,6 +325,7 @@ html, body { margin: 0; }
 
 <!-- HANDEL -->
 <section id="p-handel" data-panel="handel" hidden>
+  <div class="ed-tiles" id="tradeTiles"></div>
   <div class="ed-card">
     <h2>Nettoexport im Zeitverlauf</h2>
     <p class="sub" id="tradeSub">Physikalische Stromflüsse über die Grenzen, in GW. Über null: Deutschland exportiert, unter null: es importiert.</p>
@@ -503,7 +505,8 @@ function timeChart(el, cfg) {
     dots.selectAll("*").remove();
     if (mark) (r.dots || []).forEach(d => { if (d.v == null) return; dots.append("circle").attr("cx", cx).attr("cy", y(d.v)).attr("r", 4).attr("fill", d.c).attr("stroke", css("--surface")).attr("stroke-width", 2); });
     tip.textContent = "";
-    const h = document.createElement("div"); h.className = "t"; h.textContent = r.title; tip.appendChild(h);
+    const h = document.createElement("div"); h.className = "t"; h.textContent = (mark ? "" : "Neuester Wert · ") + r.title; tip.appendChild(h);
+    if (!mark) { const hint = document.createElement("div"); hint.className = "hint"; hint.textContent = "Tippe ins Diagramm für andere Zeitpunkte"; tip.appendChild(hint); }
     r.rows.forEach(row => { const d = document.createElement("div"); d.className = "r" + (row.sum ? " sum" : ""); const i = document.createElement("i"); i.style.background = row.c || "transparent"; const b = document.createElement("b"); b.textContent = row.v; const s = document.createElement("span"); s.textContent = row.n; d.append(i, b, s); tip.appendChild(d); });
     tip.style.opacity = 1;
     if (dock) return;
@@ -830,13 +833,25 @@ function drawTrade(V) {
     },
     hover(t) { const i = nearestV(V, t - (V.hours[0] * H) / 2); const v = net[i]; const p = V.price ? V.price[i] : (V.long ? null : V.price[i]);
       const title = V.res === "hour" ? fFull.format(V.T[i]) + "–" + fTime.format(V.T[i] + H) + " Uhr" : periodTitle(V, V.T[i]);
-      const rows = [{ c: v >= 0 ? css("--pos") : css("--neg"), v: GW(Math.abs(v)), n: (v >= 0 ? "GW Nettoexport" : "GW Nettoimport") + (V.long ? " (Ø)" : "") }];
-      if (V.long) rows.push({ c: "transparent", v: nf0.format(Math.abs(v) * V.hours[i] / 1000), n: "GWh " + (v >= 0 ? "netto exportiert" : "netto importiert") });
-      else rows.push({ c: "transparent", v: p == null ? "–" : nf0.format(p), n: "€/MWh Preis DE" });
+      const rows = [{ c: v >= 0 ? css("--pos") : css("--neg"), v: GW(Math.abs(v)), n: (v >= 0 ? "GW Nettoexport" : "GW Nettoimport") + (V.long ? " im Schnitt (Leistung)" : " (Leistung)") }];
+      if (V.long) rows.push({ c: "transparent", v: nf0.format(Math.abs(v) * V.hours[i] / 1000), n: "GWh " + (v >= 0 ? "netto exportiert" : "netto importiert") + " " + ({ day: "an diesem Tag", week: "in dieser Woche", month: "in diesem Monat" })[V.res] });
+      else { rows.push({ c: "transparent", v: nf1.format(Math.abs(v) / 1000), n: "GWh in dieser Stunde " + (v >= 0 ? "exportiert" : "importiert") }); rows.push({ c: "transparent", v: p == null ? "–" : nf0.format(p), n: "€/MWh Preis DE" }); }
       return { t: V.T[i] + V.hours[i] * H / 2, title, rows }; }
   });
   // Länder
-  const big = V.long && range !== "m3"; const div = big ? 1e6 : 1e3, unit = big ? "TWh" : "GWh", fmt = big ? nf1 : nf0, fmtT = big ? nf2 : nf1;
+  const big = V.long && range !== "m3";
+  {
+    const srcT = V.long ? V.countries.map(c => [c[1], c[2]]) : D.countries.map(c => [range === 24 ? c[1] : c[3], range === 24 ? c[2] : c[4]]);
+    const E = d3.sum(srcT, c => c[0]), I = d3.sum(srcT, c => c[1]);
+    const U = Math.max(E, I) >= 1e7 ? [1e6, "TWh", nf1] : [1e3, "GWh", nf0];
+    const tiles = document.getElementById("tradeTiles"); tiles.textContent = "";
+    const per = ({ hour: "Stunden", day: "Tage", week: "Wochen", month: "Monate" })[V.res];
+    const hNeg = d3.sum(ok, i => net[i] < 0 ? V.hours[i] : 0), hAll = d3.sum(ok, i => V.hours[i]);
+    priceTile(tiles, "Export", U[2].format(E / U[0]), rangeText() + ", Summe aller Grenzen", U[1]);
+    priceTile(tiles, "Import", U[2].format(I / U[0]), rangeText() + ", Summe aller Grenzen", U[1]);
+    priceTile(tiles, E >= I ? "Nettoexport" : "Nettoimport", U[2].format(Math.abs(E - I) / U[0]), "Export minus Import", U[1]);
+    priceTile(tiles, per + " mit Nettoimport", nf0.format(hNeg / hAll * 100), "Anteil der " + per + " im Zeitraum", "%");
+  } const div = big ? 1e6 : 1e3, unit = big ? "TWh" : "GWh", fmt = big ? nf1 : nf0, fmtT = big ? nf2 : nf1;
   document.getElementById("ctySub").textContent = rangeText() + ", Strommengen in " + unit;
   const src = V.long ? V.countries.map(c => [c[0], c[1], c[2]]) : D.countries.map(c => [c[0], range === 24 ? c[1] : c[3], range === 24 ? c[2] : c[4]]);
   const rows = src.map(c => ({ n: c[0], e: c[1] / div, i: c[2] / div })).sort((p, q) => (q.e - q.i) - (p.e - p.i));
