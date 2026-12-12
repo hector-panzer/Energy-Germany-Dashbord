@@ -1,0 +1,26 @@
+Handelsmix: lade 2015-01-01 bis 2026-12-11
+   2015-01-01 bis 2015-12-31 : 365 Tage
+   2016-01-01 bis 2016-12-31 : 366 Tage
+  HTTP 429 /public_power dk 2017-01-01 – warte 60 s
+   2017-01-01 bis 2017-12-31 : 365 Tage
+  HTTP 429 /public_power de 2018-01-01 – warte 60 s
+   2018-01-01 bis 2018-12-31 : 365 Tage
+  HTTP 429 /public_power nl 2019-01-01 – warte 60 s
+   2019-01-01 bis 2019-12-31 : 365 Tage
+  HTTP 429 /public_power lu 2020-01-01 – warte 60 s
+   2020-01-01 bis 2020-12-31 : 366 Tage
+  HTTP 429 /public_power se 2021-01-01 – warte 60 s
+   2021-01-01 bis 2021-12-31 : 365 Tage
+  HTTP 429 /public_power nl 2022-01-01 – warte 60 s
+   2022-01-01 bis 2022-12-31 : 365 Tage
+  HTTP 429 /public_power nl 2023-01-01 – warte 60 s
+   2023-01-01 bis 2023-12-31 : 365 Tage
+  HTTP 429 /public_power pl 2024-01-01 – warte 60 s
+   2024-01-01 bis 2024-12-31 : 366 Tage
+  HTTP 429 /public_power nl 2025-01-01 – warte 60 s
+   2025-01-01 bis 2025-12-31 : 365 Tage
+  HTTP 429 /public_power pl 2026-01-01 – warte 60 s
+   2026-01-01 bis 2026-12-03 : 337 Tage
+  keine Erzeugungsdaten für Dänemark 2026-12-04 – 2026-12-11 (Import wird als „unbekannt“ gezählt)
+  HTTP 429 /public_power lu 2026-12-04 – warte 60 s
+   2026-12-04 bis 2026-12-11 : 8 Tage
