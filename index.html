@@ -11,7 +11,8 @@
 <link rel="icon" href="icon-192.png">
 <title>Energie-Dashboard Deutschland</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="netze.js?v=20261122c" defer></script>
+<script src="netze.js?v=20261212a" defer></script>
+<script src="handel.js?v=20261212a" defer></script>
 <style>
 .ed {
   color-scheme: light;
@@ -19,6 +20,7 @@
   --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10); --wash: rgba(11,11,11,0.04);
   --c-wind: #2a78d6; --c-pv: #eb6834; --c-wasser: #1baf7a; --c-bio: #eda100;
   --c-gas: #e87ba4; --c-stein: #6250d6; --c-braun: #e34948; --c-sonst: #9a9893;
+  --c-kern: #0e8a9a; --c-unbek: #d6d4cd;
   --c-load: #0b0b0b; --c-resid: #6250d6; --pos: #2a78d6; --neg: #e34948; --good: #006300;
 }
 @media (prefers-color-scheme: dark) {
@@ -28,6 +30,7 @@
     --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
     --c-wind: #3987e5; --c-pv: #d95926; --c-wasser: #199e70; --c-bio: #c98500;
     --c-gas: #d55181; --c-stein: #9085e9; --c-braun: #e66767; --c-sonst: #75736e;
+    --c-kern: #2db3c4; --c-unbek: #4a4945;
     --c-load: #f0efec; --c-resid: #9085e9; --pos: #3987e5; --neg: #e66767; --good: #0ca30c;
   }
 }
@@ -37,7 +40,8 @@
   --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
   --c-wind: #3987e5; --c-pv: #d95926; --c-wasser: #199e70; --c-bio: #c98500;
   --c-gas: #d55181; --c-stein: #9085e9; --c-braun: #e66767; --c-sonst: #75736e;
-  --c-load: #f0efec; --c-resid: #9085e9; --pos: #3987e5; --neg: #e66767; --good: #0ca30c;
+  --c-kern: #2db3c4; --c-unbek: #4a4945;
+    --c-load: #f0efec; --c-resid: #9085e9; --pos: #3987e5; --neg: #e66767; --good: #0ca30c;
 }
 html, body { margin: 0; }
 .ed { background: var(--page); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; }
@@ -54,6 +58,9 @@ html, body { margin: 0; }
 .ed-tab[aria-selected="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
 .ed-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
 .ed-seg { display: inline-flex; border: 1px solid var(--ring); border-radius: 8px; overflow: hidden; background: var(--surface); }
+#range { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+#range::-webkit-scrollbar { display: none; }
+#range button { padding: 6px 10px; white-space: nowrap; flex: 0 0 auto; }
 .ed-seg button { border: 0; background: transparent; color: var(--ink2); font: inherit; font-size: 13px; padding: 6px 12px; cursor: pointer; }
 .ed-seg button[aria-pressed="true"] { background: var(--wash); color: var(--ink); font-weight: 620; }
 .ed-card { background: var(--surface); border: 1px solid var(--ring); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
@@ -90,6 +97,11 @@ html, body { margin: 0; }
 .ed-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 .ed-legend i.line { height: 2px; width: 14px; border-radius: 1px; }
 .ed-legend i.dash { height: 0; width: 14px; border-top: 2px dashed; border-radius: 0; }
+.ed .mixrow { margin-top: 12px; }
+.ed .mixhead { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; }
+.ed .mixhead span { color: var(--ink2); }
+.ed .mixrow .ed-segbar { margin: 4px 0 4px; }
+.ed .mixnote { font-size: 13px; color: var(--ink2); }
 .ed-segbar { display: flex; gap: 2px; height: 28px; margin: 10px 0 6px; }
 .ed-segbar div { border-radius: 4px; color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; padding-left: 6px; overflow: hidden; white-space: nowrap; min-width: 0; }
 .ed-segbar div.dk { color: #0b0b0b; }
@@ -224,8 +236,12 @@ html, body { margin: 0; }
 
 <div class="ed-row" id="rangeRow">
   <div class="ed-seg" id="range">
-    <button data-r="24" aria-pressed="false">Letzte 24 h</button>
+    <button data-r="24" aria-pressed="false">24 h</button>
     <button data-r="168" aria-pressed="true">7 Tage</button>
+    <button data-r="m3" aria-pressed="false">3 Monate</button>
+    <button data-r="y1" aria-pressed="false">1 Jahr</button>
+    <button data-r="y5" aria-pressed="false">5 Jahre</button>
+    <button data-r="all" aria-pressed="false">Seit 2015</button>
   </div>
 </div>
 
@@ -267,9 +283,10 @@ html, body { margin: 0; }
 <section id="p-erzeugung" data-panel="erzeugung" hidden>
   <div class="ed-card">
     <h2>Erzeugung und Verbrauch</h2>
-    <p class="sub">Realisierte Erzeugung nach Energieträger (Flächen) und Netzlast (Linie), in GW</p>
+    <p class="sub" id="genSub">Realisierte Erzeugung nach Energieträger (Flächen) und Netzlast (Linie), in GW</p>
     <div class="ed-legend" id="genLegend"></div>
     <div class="ed-chart" id="genChart"></div>
+    <p class="sub" id="genSum" hidden style="margin-top:8px"></p>
     <p class="muted">Liegt die Erzeugung über der Netzlast, exportiert Deutschland, darunter wird importiert. Tippe oder fahre über das Diagramm für die Werte.</p>
   </div>
 </section>
@@ -279,7 +296,7 @@ html, body { margin: 0; }
   <div class="ed-tiles" id="priceTiles"></div>
   <div class="ed-card">
     <h2>Day-Ahead-Großhandelspreis</h2>
-    <p class="sub">Deutschland/Luxemburg, je Viertelstunde, in €/MWh</p>
+    <p class="sub" id="priceSub">Deutschland/Luxemburg, je Viertelstunde, in €/MWh</p>
     <div class="ed-chart" id="priceChart"></div>
     <div class="warn" id="priceGap" hidden></div>
     <p class="muted">Der Preis wird am Vortag um 12 Uhr in einer europaweit gekoppelten Auktion ermittelt. Deshalb kennt man die Preise für heute schon, während die Erzeugung erst mit einigen Stunden Verzögerung veröffentlicht wird. 100 €/MWh entsprechen 10 ct/kWh.</p>
@@ -288,11 +305,13 @@ html, body { margin: 0; }
 
 <!-- RESIDUALLAST -->
 <section id="p-residuallast" data-panel="residuallast" hidden>
+  <div class="ed-tiles" id="resTiles"></div>
   <div class="ed-card">
     <h2>Netzlast und Residuallast</h2>
-    <p class="sub">In GW. Die Lücke zwischen den Linien deckten Wind und Sonne.</p>
+    <p class="sub" id="resSub">In GW. Die Lücke zwischen den Linien deckten Wind und Sonne.</p>
     <div class="ed-legend" id="resLegend"></div>
     <div class="ed-chart" id="resChart"></div>
+    <p class="muted" id="resNote" hidden>Bei langen Zeiträumen zeigt jeder Punkt einen Durchschnitt. Einzelne Stunden liegen deutlich höher oder tiefer, negative Residuallast kommt deshalb fast nur in der Stunden-Ansicht vor.</p>
   </div>
   <div class="ed-card explain">
     <h2>Was ist die Residuallast?</h2>
@@ -307,9 +326,24 @@ html, body { margin: 0; }
 <section id="p-handel" data-panel="handel" hidden>
   <div class="ed-card">
     <h2>Nettoexport im Zeitverlauf</h2>
-    <p class="sub">Physikalische Stromflüsse über die Grenzen, in GW. Über null: Deutschland exportiert, unter null: es importiert.</p>
+    <p class="sub" id="tradeSub">Physikalische Stromflüsse über die Grenzen, in GW. Über null: Deutschland exportiert, unter null: es importiert.</p>
     <div class="ed-legend"><span><i style="background:var(--pos)"></i>Nettoexport</span><span><i style="background:var(--neg)"></i>Nettoimport</span></div>
     <div class="ed-chart" id="tradeChart"></div>
+  </div>
+  <div class="ed-card" id="mixCard2">
+    <h2 style="display:flex;align-items:center">Welcher Strom fließt über die Grenzen? <button type="button" class="ed-i" data-info="mixmethode" aria-label="Erklärung: Schätzmethode">i</button></h2>
+    <p class="sub" id="mixSub">Lade …</p>
+    <div class="mixrow"><div class="mixhead"><b>Import</b> <span id="mix_imp_v"></span></div><div class="ed-segbar" id="mix_imp_bar" role="img"></div><div class="mixnote"><span id="mix_imp_grp"></span><br><span id="mix_imp_top" class="muted"></span></div></div>
+    <div class="mixrow"><div class="mixhead"><b>Export</b> <span id="mix_exp_v"></span></div><div class="ed-segbar" id="mix_exp_bar" role="img"></div><div class="mixnote"><span id="mix_exp_grp"></span><br><span id="mix_exp_top" class="muted"></span></div></div>
+    <div class="ed-legend" id="mixLegend2"></div>
+    <details><summary>Werte als Tabelle</summary><table id="mixTable2"></table></details>
+    <h2 style="margin-top:16px">Im Zeitverlauf</h2>
+    <p class="sub" id="mixTimeSub"></p>
+    <div class="ed-chart" id="mixTime" style="margin-top:8px"></div>
+    <h2 style="margin-top:16px">Import nach Herkunftsland</h2>
+    <p class="sub" id="mixCtySub"></p>
+    <div class="ed-chart" id="mixCty" style="margin-top:8px"></div>
+    <p class="muted" id="mixStand"></p>
   </div>
   <div class="ed-card">
     <h2>Mit welchen Ländern?</h2>
@@ -420,16 +454,13 @@ const SOURCES = [
 ];
 
 let D, N, T, G = {}, priceH = [], range = 168, tab = "ueberblick";
+window.edRange = () => range;
 const charts = {};
 
 function prep(d) {
   D = d; N = d.n; const h = d.hourly;
   T = d3.range(N).map(i => d.t0 + i * H);
-  const add = (...ks) => d3.range(N).map(i => { let s = 0, any = false; for (const k of ks) { const v = h[k][i]; if (v != null) { s += v; any = true; } } return any ? s : null; });
-  G.wind = add("wind_on", "wind_off"); G.pv = add("pv"); G.wasser = add("wasser", "sonst_ee"); G.bio = add("biomasse");
-  G.gas = add("erdgas"); G.stein = add("steinkohle"); G.braun = add("braunkohle"); G.sonst = add("sonst_konv", "pumpspeicher");
-  G.total = d3.range(N).map(i => d3.sum(SOURCES, s => G[s.k][i] || 0));
-  G.load = h.netzlast; G.resid = h.residuallast; G.net = h.nettoexport;
+  G = aggregate(h, N);
   const pq = d.price_qh;
   priceH = T.map(t => { const vals = []; for (let j = 0; j < 4; j++) { const idx = Math.round((t + j * Q - pq.t0) / Q); const v = pq.values[idx]; if (v != null) vals.push(v); } return vals.length === 4 ? d3.mean(vals) : null; });
 }
@@ -444,9 +475,11 @@ function timeChart(el, cfg) {
   const y = d3.scaleLinear().domain(cfg.yDomain).nice().range([Hh - m.b, m.t]);
   const days = d3.timeDay.every(1).range(new Date(cfg.xDomain[0]), new Date(cfg.xDomain[1]));
   const span = cfg.xDomain[1] - cfg.xDomain[0];
-  const ticks = span <= 36 * H ? d3.timeHour.every(W < 500 ? 6 : 3).range(new Date(cfg.xDomain[0]), new Date(+cfg.xDomain[1] + 1)).filter(t => berlinHour(t) % (W < 500 ? 6 : 3) === 0)
-    : T.concat(cfg.extraT || []).filter(t => t >= cfg.xDomain[0] && t <= cfg.xDomain[1] && berlinHour(t) === 0).map(t => new Date(t));
-  const tickFmt = span <= 36 * H ? (t => fTime.format(t)) : (W < 560 ? (t => fShort.format(t)) : (t => fDay.format(t).replace(".,", ",")));
+  let ticks, tickFmt;
+  if (span <= 36 * H) { ticks = d3.timeHour.every(W < 500 ? 6 : 3).range(new Date(cfg.xDomain[0]), new Date(+cfg.xDomain[1] + 1)).filter(t => berlinHour(t) % (W < 500 ? 6 : 3) === 0); tickFmt = t => fTime.format(t); }
+  else if (span <= 10 * 864e5) { ticks = d3.range(Math.ceil(cfg.xDomain[0] / H) * H, +cfg.xDomain[1] + 1, H).filter(t => berlinHour(t) === 0).map(t => new Date(t)); tickFmt = W < 560 ? (t => fShort.format(t)) : (t => fDay.format(t).replace(".,", ",")); }
+  else if (span <= 400 * 864e5) { const st = span > 200 * 864e5 ? (W < 500 ? 3 : 2) : 1; ticks = x.ticks(d3.timeMonth.every(st)); tickFmt = t => t.getMonth() === 0 || span < 120 * 864e5 && t === ticks[0] ? fMonY.format(t) : fMon.format(t); }
+  else { const yrs = span / (365 * 864e5); const st = yrs > 7 ? (W < 700 ? 2 : 1) : 1; ticks = x.ticks(d3.timeYear.every(st)); tickFmt = t => String(t.getFullYear()); }
   svg.append("g").attr("class", "grid").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(""));
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${Hh - m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(tickFmt).tickSizeOuter(0).tickSize(4));
   svg.append("g").attr("transform", `translate(${m.l - 6},0)`).call(d3.axisLeft(y).ticks(5).tickSize(0).tickFormat(cfg.yFmt || (v => nf0.format(v)))).call(g => g.select("path").remove());
@@ -571,33 +604,139 @@ function renderDaily() {
   days.forEach(d => { const r = tb.insertRow(); r.insertCell().textContent = fDay.format(d.t); r.insertCell().textContent = nf0.format(d.gwh); r.insertCell().textContent = nf0.format(d.gen); r.insertCell().textContent = nf0.format(d.ee / d.gen * 100) + " %"; });
 }
 
+/* ---------- Zeiträume: kurze Ansicht (Stunden) und lange Ansicht (Tage/Wochen) ---------- */
+const DAY = 864e5;
+const LONG = { m3: { days: 92, res: "day", name: "3 Monate" }, y1: { days: 366, res: "day", name: "1 Jahr" }, y5: { days: 5 * 365 + 2, res: "week", name: "5 Jahre" }, all: { days: 0, res: "month", name: "seit 2015" } };
+const isLong = () => typeof range === "string";
+const fWeekday = new Intl.DateTimeFormat("de-DE", { timeZone: TZ, weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" });
+const fMon = new Intl.DateTimeFormat("de-DE", { timeZone: TZ, month: "short" });
+const fMonY = new Intl.DateTimeFormat("de-DE", { timeZone: TZ, month: "short", year: "2-digit" });
+const fMonLong = new Intl.DateTimeFormat("de-DE", { timeZone: TZ, month: "long", year: "numeric" });
+function periodTitle(V, t) { return V.res === "hour" ? fFull.format(t) + " Uhr" : V.res === "day" ? fWeekday.format(t) : V.res === "week" ? "Woche ab " + fDate.format(t) : fMonLong.format(t); }
+function unitNote(V) { return V.res === "hour" ? "GW" : V.res === "day" ? "GW, Tagesmittel" : V.res === "week" ? "GW, Wochenmittel" : "GW, Monatsmittel"; }
+function rangeText() { if (!isLong()) return range === 24 ? "Letzte 24 Stunden" : "Letzte 7 Tage"; return { m3: "Letzte 3 Monate", y1: "Letzte 12 Monate", y5: "Letzte 5 Jahre", all: "Seit 2015" }[range]; }
+function aggregate(h, n) {
+  const o = {};
+  const add = (...ks) => d3.range(n).map(i => { let s = 0, any = false; for (const k of ks) { const v = (h[k] || [])[i]; if (v != null) { s += v; any = true; } } return any ? s : null; });
+  o.wind = add("wind_on", "wind_off"); o.pv = add("pv"); o.wasser = add("wasser", "sonst_ee"); o.bio = add("biomasse");
+  o.gas = add("erdgas"); o.stein = add("steinkohle"); o.braun = add("braunkohle"); o.sonst = add("sonst_konv", "pumpspeicher");
+  o.total = d3.range(n).map(i => d3.sum(SOURCES, s => o[s.k][i] || 0));
+  o.load = h.netzlast || []; o.resid = h.residuallast || []; o.net = h.nettoexport || [];
+  return o;
+}
+function shortView() {
+  const [a, b] = rangeIdx(); const V = { long: false, res: "hour", T: T.slice(a, b + 1), G: {}, price: priceH.slice(a, b + 1) };
+  V.hours = V.T.map(() => 1);
+  for (const k in G) V.G[k] = G[k].slice(a, b + 1);
+  return V;
+}
+const LC = new Map(), VC = {};
+async function longSeries(id, region, res, from) {
+  const key = id + "/" + region + "/" + res;
+  if (!LC.has(key)) LC.set(key, getJSON(`${SMARD}${id}/${region}/index_${res}.json`).then(d => ({ st: d.timestamps, files: new Map() })));
+  let c; try { c = await LC.get(key); } catch (e) { LC.delete(key); throw e; }
+  const need = c.st.filter((t, i) => (c.st[i + 1] || Infinity) > from);
+  need.forEach(t => { if (!c.files.has(t)) c.files.set(t, getJSON(`${SMARD}${id}/${region}/${id}_${region}_${res}_${t}.json`).then(d => d.series).catch(() => [])); });
+  const parts = await Promise.all(need.map(t => c.files.get(t)));
+  const m = new Map(); parts.forEach(p => p.forEach(([t, v]) => { if (t >= from && v != null) m.set(t, v); }));
+  return m;
+}
+const TAB_KEYS = { erzeugung: ["braunkohle", "steinkohle", "erdgas", "sonst_konv", "pumpspeicher", "wind_on", "wind_off", "pv", "biomasse", "wasser", "sonst_ee", "netzlast"], residuallast: ["netzlast", "residuallast"], handel: ["nettoexport"], preise: [] };
+async function longView(tb) {
+  const ck = tb + "|" + range; if (VC[ck]) return VC[ck];
+  const L = LONG[range], res = L.res, from = L.days ? Date.now() - L.days * DAY : 0;
+  const keys = TAB_KEYS[tb];
+  const withPrice = tb === "preise" || tb === "residuallast";
+  const [maps, price, cty] = await Promise.all([
+    Promise.all(keys.map(k => longSeries(HOURLY_IDS[k], "DE", res, from))),
+    withPrice ? longSeries(4169, "DE-LU", res, from) : null,
+    tb === "handel" ? Promise.all(Object.values(COUNTRY_IDS).map(([e, i]) => Promise.all([longSeries(e, "DE", res, from), longSeries(i, "DE", res, from)]))) : null
+  ]);
+  const master = keys.length ? maps[keys.indexOf(tb === "erzeugung" ? "netzlast" : keys[0])] : price;
+  let Tl = [...master.keys()].sort((p, q) => p - q);
+  // Ende abschneiden, solange noch nicht alle Reihen einen Wert haben
+  const need = tb === "erzeugung" ? [maps[keys.indexOf("netzlast")], maps[keys.indexOf("wind_on")], maps[keys.indexOf("pv")]] : maps;
+  while (Tl.length && need.some(m => !m.has(Tl[Tl.length - 1]))) Tl.pop();
+  const step = res === "day" ? DAY : res === "week" ? 7 * DAY : 30.4 * DAY;
+  const hours = Tl.map((t, i) => ((Tl[i + 1] || t + step) - t) / H);
+  const h = {}; keys.forEach((k, j) => h[k] = Tl.map((t, i) => { const v = maps[j].get(t); return v == null ? null : v / hours[i]; }));
+  const V = { long: true, res, T: Tl, hours, G: aggregate(h, Tl.length), price: price ? Tl.map(t => price.has(t) ? price.get(t) : null) : null };
+  if (cty) { const t0 = Tl[0], t1 = Tl[Tl.length - 1];
+    V.countries = Object.keys(COUNTRY_IDS).map((n, j) => { const [me, mi] = cty[j]; let e = 0, i = 0; me.forEach((v, t) => { if (t >= t0 && t <= t1) e += v; }); mi.forEach((v, t) => { if (t >= t0 && t <= t1) i -= v; }); return [n, e, i]; }); }
+  return VC[ck] = V;
+}
+function busy(ids, text) { ids.forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = ""; const p = document.createElement("p"); p.className = "muted"; p.style.padding = "40px 0"; p.style.textAlign = "center"; p.textContent = text; el.appendChild(p); } }); }
+let viewToken = 0;
+async function withView(tb, fn, ids) {
+  const my = ++viewToken;
+  if (!isLong()) return fn(shortView());
+  busy(ids, "Lade " + LONG[range].name + " von SMARD …");
+  try { const V = await longView(tb); if (my === viewToken && tab === tb) fn(V); }
+  catch (e) { console.error(e); if (my === viewToken) busy(ids, "Die Daten konnten nicht geladen werden. Bitte später noch einmal versuchen."); }
+}
+const nearestV = (V, t) => Math.max(0, Math.min(V.T.length - 1, d3.bisector(d => d).center(V.T, t)));
+const endT = V => V.T[V.T.length - 1] + (V.long ? 0 : 0);
+
 /* ---------- Erzeugung ---------- */
-function renderGen() {
-  const [a, b] = rangeIdx(); const idx = d3.range(a, b + 1);
-  const rows = idx.map(i => { const o = { t: T[i] }; SOURCES.forEach(s => o[s.k] = G[s.k][i] || 0); return o; });
+function renderGen() { withView("erzeugung", drawGen, ["genChart"]); }
+function drawGen(V) {
+  const idx = d3.range(V.T.length), g = V.G;
+  document.getElementById("genSub").textContent = "Realisierte Erzeugung nach Energieträger (Flächen) und Netzlast (Linie), in " + unitNote(V);
+  const rows = idx.map(i => { const o = { t: V.T[i] }; SOURCES.forEach(s => o[s.k] = g[s.k][i] || 0); return o; });
   const stack = d3.stack().keys(SOURCES.map(s => s.k))(rows);
-  const ymax = d3.max(idx, i => Math.max(G.total[i], G.load[i] || 0));
+  const ymax = d3.max(idx, i => Math.max(g.total[i], g.load[i] || 0));
   const lg = document.getElementById("genLegend"); lg.textContent = "";
   SOURCES.forEach(s => { const sp = document.createElement("span"); const i = document.createElement("i"); i.style.background = `var(${s.c})`; sp.append(i, document.createTextNode(s.name)); lg.appendChild(sp); });
   const sp = document.createElement("span"); const li = document.createElement("i"); li.className = "line"; li.style.background = "var(--c-load)"; sp.append(li, document.createTextNode("Netzlast")); lg.appendChild(sp);
   timeChart(document.getElementById("genChart"), {
-    xDomain: [T[a], T[b]], yDomain: [0, ymax * 1.03], yFmt: v => nf0.format(v / 1000), height: (document.getElementById("genChart").clientWidth < 500 ? 280 : 340),
-    draw(g, x, y) {
-      const area = d3.area().x(d => x(d.data.t)).y0(d => y(d[0])).y1(d => y(d[1])).curve(d3.curveMonotoneX);
-      g.selectAll("path.a").data(stack).join("path").attr("d", area).attr("fill", (d, i) => css(SOURCES[i].c)).attr("stroke", css("--surface")).attr("stroke-width", 1);
-      g.append("path").datum(idx).attr("fill", "none").attr("stroke", css("--c-load")).attr("stroke-width", 2).attr("stroke-linejoin", "round")
-        .attr("d", d3.line().defined(i => G.load[i] != null).x(i => x(T[i])).y(i => y(G.load[i])).curve(d3.curveMonotoneX));
+    xDomain: [V.T[0], endT(V)], yDomain: [0, ymax * 1.03], yFmt: v => nf0.format(v / 1000), height: (document.getElementById("genChart").clientWidth < 500 ? 280 : 340),
+    draw(gg, x, y) {
+      const curve = V.res === "hour" ? d3.curveMonotoneX : d3.curveLinear;
+      const area = d3.area().x(d => x(d.data.t)).y0(d => y(d[0])).y1(d => y(d[1])).curve(curve);
+      gg.selectAll("path.a").data(stack).join("path").attr("d", area).attr("fill", (d, i) => css(SOURCES[i].c)).attr("stroke", css("--surface")).attr("stroke-width", V.res === "week" || V.T.length > 200 ? 0.5 : 1);
+      gg.append("path").datum(idx).attr("fill", "none").attr("stroke", css("--c-load")).attr("stroke-width", V.T.length > 200 ? 1.5 : 2).attr("stroke-linejoin", "round")
+        .attr("d", d3.line().defined(i => g.load[i] != null).x(i => x(V.T[i])).y(i => y(g.load[i])).curve(curve));
     },
-    hover(t) { const i = nearestIdx(t, a, b); const tot = G.total[i];
-      const rowsT = SOURCES.slice().reverse().map(s => ({ c: css(s.c), v: GW(G[s.k][i]), n: s.name + " · " + nf0.format((G[s.k][i] || 0) / tot * 100) + " %" }));
+    hover(t) { const i = nearestV(V, t); const tot = g.total[i];
+      const rowsT = SOURCES.slice().reverse().map(s => ({ c: css(s.c), v: GW(g[s.k][i]), n: s.name + " · " + nf0.format((g[s.k][i] || 0) / tot * 100) + " %" }));
       rowsT.push({ sum: true, c: "transparent", v: GW(tot), n: "Erzeugung gesamt" });
-      rowsT.push({ c: css("--c-load"), v: GW(G.load[i]), n: "Netzlast" });
-      return { t: T[i], title: fFull.format(T[i]) + " Uhr · GW", rows: rowsT, dots: [{ v: G.load[i], c: css("--c-load") }] }; }
+      rowsT.push({ c: css("--c-load"), v: GW(g.load[i]), n: "Netzlast" });
+      return { t: V.T[i], title: periodTitle(V, V.T[i]) + " · " + unitNote(V), rows: rowsT, dots: [{ v: g.load[i], c: css("--c-load") }] }; }
   });
+  const sumNote = document.getElementById("genSum");
+  if (V.long) { const twh = arr => d3.sum(idx, i => (arr[i] || 0) * V.hours[i]) / 1e6; const tot = twh(g.total), ee = d3.sum(SOURCES.filter(s => s.ee), s => twh(g[s.k]));
+    sumNote.hidden = false; sumNote.textContent = rangeText() + ": " + nf1.format(tot) + " TWh erzeugt, davon " + nf0.format(ee / tot * 100) + " % erneuerbar; Verbrauch (Netzlast) " + nf1.format(twh(g.load)) + " TWh."; }
+  else sumNote.hidden = true;
 }
 
 /* ---------- Preise ---------- */
-function renderPrice() {
+function renderPrice() { if (isLong()) withView("preise", drawPriceLong, ["priceChart"]); else drawPriceShort(); }
+function priceTile(tiles, lab, v, note, unit) { const d = document.createElement("div"); d.className = "ed-tile"; const l = document.createElement("div"); l.className = "lab"; l.textContent = lab; const vv = document.createElement("div"); vv.className = "val"; vv.textContent = v + " "; const s = document.createElement("small"); s.textContent = unit == null ? "€/MWh" : unit; vv.appendChild(s); const n = document.createElement("div"); n.className = "note"; n.textContent = note; d.append(l, vv, n); tiles.appendChild(d); }
+function drawPriceLong(V) {
+  document.getElementById("priceSub").textContent = "Deutschland/Luxemburg, " + ({ day: "Tagesdurchschnitt", week: "Wochendurchschnitt", month: "Monatsdurchschnitt" })[V.res] + ", in €/MWh";
+  document.getElementById("priceGap").hidden = true;
+  const idx = d3.range(V.T.length).filter(i => V.price[i] != null); if (!idx.length) return busy(["priceChart"], "Keine Preise in diesem Zeitraum.");
+  const per = ({ day: "Tag", week: "Woche", month: "Monat" })[V.res];
+  const tiles = document.getElementById("priceTiles"); tiles.textContent = "";
+  const minI = idx.reduce((p, i) => V.price[i] < V.price[p] ? i : p, idx[0]), maxI = idx.reduce((p, i) => V.price[i] > V.price[p] ? i : p, idx[0]);
+  const avg = d3.sum(idx, i => V.price[i] * V.hours[i]) / d3.sum(idx, i => V.hours[i]);
+  priceTile(tiles, "Durchschnitt", nf0.format(avg), rangeText() + (range === "all" ? " (Zone DE-LU erst ab Okt. 2018)" : ""));
+  priceTile(tiles, { Tag: "Günstigster Tag", Woche: "Günstigste Woche", Monat: "Günstigster Monat" }[per], nf0.format(V.price[minI]), periodTitle(V, V.T[minI]));
+  priceTile(tiles, { Tag: "Teuerster Tag", Woche: "Teuerste Woche", Monat: "Teuerster Monat" }[per], nf0.format(V.price[maxI]), periodTitle(V, V.T[maxI]));
+  priceTile(tiles, { Tag: "Tage", Woche: "Wochen", Monat: "Monate" }[per] + " mit Ø unter 0", String(idx.filter(i => V.price[i] < 0).length), "Durchschnitt negativ", "");
+  const lo = Math.min(0, d3.min(idx, i => V.price[i])), hi = d3.max(idx, i => V.price[i]);
+  timeChart(document.getElementById("priceChart"), {
+    xDomain: [V.T[idx[0]], V.T[idx[idx.length - 1]]], yDomain: [lo, hi * 1.05],
+    draw(g, x, y) {
+      g.append("path").datum(idx).attr("fill", css("--c-wind")).attr("fill-opacity", 0.1).attr("d", d3.area().defined(i => V.price[i] != null).x(i => x(V.T[i])).y0(y(Math.max(0, lo))).y1(i => y(V.price[i])));
+      g.append("path").datum(idx).attr("fill", "none").attr("stroke", css("--c-wind")).attr("stroke-width", V.T.length > 200 ? 1.25 : 2).attr("stroke-linejoin", "round").attr("d", d3.line().defined(i => V.price[i] != null).x(i => x(V.T[i])).y(i => y(V.price[i])));
+    },
+    hover(t) { const i = nearestV(V, t); const v = V.price[i];
+      return { t: V.T[i], title: periodTitle(V, V.T[i]) + " · Durchschnitt", rows: [{ c: css("--c-wind"), v: v == null ? "–" : nf2.format(v), n: "€/MWh" }, { c: "transparent", v: v == null ? "–" : nf1.format(v / 10), n: "ct/kWh" }], dots: [{ v, c: css("--c-wind") }] }; }
+  });
+}
+function drawPriceShort() {
+  document.getElementById("priceSub").textContent = "Deutschland/Luxemburg, je Viertelstunde, in €/MWh";
   const pq = D.price_qh; const [a] = rangeIdx();
   const tStart = T[a]; const qa = Math.round((tStart - pq.t0) / Q); const qb = pq.values.length - 1;
   const qi = d3.range(qa, qb + 1); const vals = qi.map(i => pq.values[i]).filter(v => v != null);
@@ -637,45 +776,70 @@ function renderPrice() {
 }
 
 /* ---------- Residuallast ---------- */
-function renderRes() {
-  const [a, b] = rangeIdx(); const idx = d3.range(a, b + 1);
+function renderRes() { withView("residuallast", drawRes, ["resChart"]); }
+function drawRes(V) {
+  const idx = d3.range(V.T.length), g = V.G;
+  document.getElementById("resSub").textContent = "In " + unitNote(V) + ". Die Lücke zwischen den Linien deckten Wind und Sonne.";
   const lg = document.getElementById("resLegend"); lg.textContent = "";
   [["Netzlast", "--c-load"], ["Residuallast", "--c-resid"]].forEach(([n, c]) => { const s = document.createElement("span"); const i = document.createElement("i"); i.className = "line"; i.style.background = `var(${c})`; s.append(i, document.createTextNode(n)); lg.appendChild(s); });
   const s2 = document.createElement("span"); const i2 = document.createElement("i"); i2.style.background = "var(--c-wind)"; i2.style.opacity = .25; s2.append(i2, document.createTextNode("gedeckt durch Wind & Solar")); lg.appendChild(s2);
-  const lo = Math.min(0, d3.min(idx, i => G.resid[i])), hi = d3.max(idx, i => G.load[i]);
+  const lo = Math.min(0, d3.min(idx, i => g.resid[i])), hi = d3.max(idx, i => g.load[i]);
+  const curve = V.res === "hour" ? d3.curveMonotoneX : d3.curveLinear;
   timeChart(document.getElementById("resChart"), {
-    xDomain: [T[a], T[b]], yDomain: [lo, hi * 1.03], yFmt: v => nf0.format(v / 1000),
-    draw(g, x, y) {
-      g.append("path").datum(idx).attr("fill", css("--c-wind")).attr("fill-opacity", 0.16)
-        .attr("d", d3.area().defined(i => G.load[i] != null && G.resid[i] != null).x(i => x(T[i])).y0(i => y(G.resid[i])).y1(i => y(G.load[i])).curve(d3.curveMonotoneX));
-      [["load", "--c-load"], ["resid", "--c-resid"]].forEach(([k, c]) => g.append("path").datum(idx).attr("fill", "none").attr("stroke", css(c)).attr("stroke-width", 2).attr("stroke-linejoin", "round")
-        .attr("d", d3.line().defined(i => G[k][i] != null).x(i => x(T[i])).y(i => y(G[k][i])).curve(d3.curveMonotoneX)));
+    xDomain: [V.T[0], endT(V)], yDomain: [lo, hi * 1.03], yFmt: v => nf0.format(v / 1000),
+    draw(gg, x, y) {
+      gg.append("path").datum(idx).attr("fill", css("--c-wind")).attr("fill-opacity", 0.16)
+        .attr("d", d3.area().defined(i => g.load[i] != null && g.resid[i] != null).x(i => x(V.T[i])).y0(i => y(g.resid[i])).y1(i => y(g.load[i])).curve(curve));
+      [["load", "--c-load"], ["resid", "--c-resid"]].forEach(([k, c]) => gg.append("path").datum(idx).attr("fill", "none").attr("stroke", css(c)).attr("stroke-width", V.T.length > 200 ? 1.5 : 2).attr("stroke-linejoin", "round")
+        .attr("d", d3.line().defined(i => g[k][i] != null).x(i => x(V.T[i])).y(i => y(g[k][i])).curve(curve)));
     },
-    hover(t) { const i = nearestIdx(t, a, b); const ws = (G.load[i] || 0) - (G.resid[i] || 0);
-      return { t: T[i], title: fFull.format(T[i]) + " Uhr · GW", rows: [{ c: css("--c-load"), v: GW(G.load[i]), n: "Netzlast" }, { c: css("--c-resid"), v: GW(G.resid[i]), n: "Residuallast" }, { c: css("--c-wind"), v: GW(ws), n: "Wind & Solar" }, { c: "transparent", v: priceH[i] == null ? "–" : nf0.format(priceH[i]), n: "€/MWh Preis" }], dots: [{ v: G.load[i], c: css("--c-load") }, { v: G.resid[i], c: css("--c-resid") }] }; }
+    hover(t) { const i = nearestV(V, t); const ws = (g.load[i] || 0) - (g.resid[i] || 0); const p = V.price ? V.price[i] : null;
+      return { t: V.T[i], title: periodTitle(V, V.T[i]) + " · " + unitNote(V), rows: [{ c: css("--c-load"), v: GW(g.load[i]), n: "Netzlast" }, { c: css("--c-resid"), v: GW(g.resid[i]), n: "Residuallast" }, { c: css("--c-wind"), v: GW(ws), n: "Wind & Solar" }, { c: "transparent", v: p == null ? "–" : nf0.format(p), n: "€/MWh Preis" }], dots: [{ v: g.load[i], c: css("--c-load") }, { v: g.resid[i], c: css("--c-resid") }] }; }
   });
+  // Kennzahlen
+  const tiles = document.getElementById("resTiles"); tiles.textContent = "";
+  const ok = idx.filter(i => g.resid[i] != null && g.load[i] != null); if (!ok.length) return;
+  const wavg = arr => d3.sum(ok, i => arr[i] * V.hours[i]) / d3.sum(ok, i => V.hours[i]);
+  const rAvg = wavg(g.resid), lAvg = wavg(g.load);
+  const minI = ok.reduce((p, i) => g.resid[i] < g.resid[p] ? i : p, ok[0]), maxI = ok.reduce((p, i) => g.resid[i] > g.resid[p] ? i : p, ok[0]);
+  const per = ({ hour: "Stunde", day: "Tag", week: "Woche", month: "Monat" })[V.res];
+  const lowN = { Stunde: "Niedrigste Stunde", Tag: "Niedrigster Tag", Woche: "Niedrigste Woche", Monat: "Niedrigster Monat" }[per], highN = lowN.replace("Niedrigst", "Höchst");
+  priceTile(tiles, "Ø Residuallast", GW(rAvg), rangeText(), "GW");
+  priceTile(tiles, "Davon Wind & Solar gedeckt", nf0.format((1 - rAvg / lAvg) * 100), "Anteil an der Netzlast", "%");
+  priceTile(tiles, lowN, GW(g.resid[minI]), periodTitle(V, V.T[minI]), "GW");
+  priceTile(tiles, highN, GW(g.resid[maxI]), periodTitle(V, V.T[maxI]), "GW");
+  document.getElementById("resNote").hidden = !V.long;
 }
 
 /* ---------- Handel ---------- */
-function renderTrade() {
-  const [a, b] = rangeIdx(); const idx = d3.range(a, b + 1);
-  const lo = Math.min(0, d3.min(idx, i => G.net[i])), hi = Math.max(0, d3.max(idx, i => G.net[i]));
+function renderTrade() { withView("handel", drawTrade, ["tradeChart", "ctyChart"]); if (window.HandelsMix) window.HandelsMix.show(); }
+function drawTrade(V) {
+  const idx = d3.range(V.T.length), net = V.G.net;
+  document.getElementById("tradeSub").textContent = "Physikalische Stromflüsse über die Grenzen, in " + unitNote(V) + ". Über null: Deutschland exportiert, unter null: es importiert.";
+  const ok = idx.filter(i => net[i] != null);
+  const lo = Math.min(0, d3.min(ok, i => net[i])), hi = Math.max(0, d3.max(ok, i => net[i]));
+  const tEnd = V.T[V.T.length - 1] + V.hours[V.hours.length - 1] * H;
+  const dense = V.T.length > 48;
   timeChart(document.getElementById("tradeChart"), {
-    xDomain: [T[a], T[b] + H], yDomain: [lo * 1.05, hi * 1.05], yFmt: v => nf0.format(v / 1000), extraT: [T[b] + H],
+    xDomain: [V.T[0], tEnd], yDomain: [lo * 1.05, hi * 1.05], yFmt: v => nf0.format(v / 1000),
     draw(g, x, y) {
-      const bw = Math.max(1, x(T[a] + H) - x(T[a]) - (range > 48 ? 0.5 : 2));
-      g.selectAll("rect").data(idx.filter(i => G.net[i] != null)).join("rect")
-        .attr("x", i => x(T[i]) + (range > 48 ? 0 : 1)).attr("width", bw)
-        .attr("y", i => G.net[i] >= 0 ? y(G.net[i]) : y(0)).attr("height", i => Math.abs(y(G.net[i]) - y(0)))
-        .attr("rx", range > 48 ? 0 : 2).attr("fill", i => G.net[i] >= 0 ? css("--pos") : css("--neg"));
+      g.selectAll("rect").data(ok).join("rect")
+        .attr("x", i => x(V.T[i]) + (dense ? 0 : 1)).attr("width", i => Math.max(1, x(V.T[i] + V.hours[i] * H) - x(V.T[i]) - (dense ? (V.T.length > 300 ? 0 : 0.5) : 2)))
+        .attr("y", i => net[i] >= 0 ? y(net[i]) : y(0)).attr("height", i => Math.abs(y(net[i]) - y(0)))
+        .attr("rx", dense ? 0 : 2).attr("fill", i => net[i] >= 0 ? css("--pos") : css("--neg"));
     },
-    hover(t) { const i = nearestIdx(t - H / 2, a, b); const v = G.net[i];
-      return { t: T[i] + H / 2, title: fFull.format(T[i]) + "–" + fTime.format(T[i] + H) + " Uhr", rows: [{ c: v >= 0 ? css("--pos") : css("--neg"), v: GW(Math.abs(v)), n: v >= 0 ? "GW Nettoexport" : "GW Nettoimport" }, { c: "transparent", v: priceH[i] == null ? "–" : nf0.format(priceH[i]), n: "€/MWh Preis DE" }] }; }
+    hover(t) { const i = nearestV(V, t - (V.hours[0] * H) / 2); const v = net[i]; const p = V.price ? V.price[i] : (V.long ? null : V.price[i]);
+      const title = V.res === "hour" ? fFull.format(V.T[i]) + "–" + fTime.format(V.T[i] + H) + " Uhr" : periodTitle(V, V.T[i]);
+      const rows = [{ c: v >= 0 ? css("--pos") : css("--neg"), v: GW(Math.abs(v)), n: (v >= 0 ? "GW Nettoexport" : "GW Nettoimport") + (V.long ? " (Ø)" : "") }];
+      if (V.long) rows.push({ c: "transparent", v: nf0.format(Math.abs(v) * V.hours[i] / 1000), n: "GWh " + (v >= 0 ? "netto exportiert" : "netto importiert") });
+      else rows.push({ c: "transparent", v: p == null ? "–" : nf0.format(p), n: "€/MWh Preis DE" });
+      return { t: V.T[i] + V.hours[i] * H / 2, title, rows }; }
   });
-  // countries
-  const use24 = range === 24;
-  document.getElementById("ctySub").textContent = (use24 ? "Letzte 24 Stunden" : "Letzte 7 Tage") + ", Strommengen in GWh";
-  const rows = D.countries.map(c => ({ n: c[0], e: (use24 ? c[1] : c[3]) / 1000, i: (use24 ? c[2] : c[4]) / 1000 })).sort((p, q) => (q.e - q.i) - (p.e - p.i));
+  // Länder
+  const big = V.long && range !== "m3"; const div = big ? 1e6 : 1e3, unit = big ? "TWh" : "GWh", fmt = big ? nf1 : nf0, fmtT = big ? nf2 : nf1;
+  document.getElementById("ctySub").textContent = rangeText() + ", Strommengen in " + unit;
+  const src = V.long ? V.countries.map(c => [c[0], c[1], c[2]]) : D.countries.map(c => [c[0], range === 24 ? c[1] : c[3], range === 24 ? c[2] : c[4]]);
+  const rows = src.map(c => ({ n: c[0], e: c[1] / div, i: c[2] / div })).sort((p, q) => (q.e - q.i) - (p.e - p.i));
   const el = document.getElementById("ctyChart"); el.textContent = "";
   const W = el.clientWidth || 340, rowH = 26, m = { t: 6, r: 44, b: 22, l: 92 }; const Hh = m.t + m.b + rows.length * rowH;
   const svg = d3.select(el).append("svg").attr("width", W).attr("height", Hh);
@@ -692,17 +856,17 @@ function renderTrade() {
     const p = (x0, w, left) => { if (w < 0.5) return ""; const rr = Math.min(4, w); return left ? `M${x0},${by}h${-(w - rr)}a${rr},${rr} 0 0 0 ${-rr},${rr}v${bh - 2 * rr}a${rr},${rr} 0 0 0 ${rr},${rr}h${w - rr}z` : `M${x0},${by}h${w - rr}a${rr},${rr} 0 0 1 ${rr},${rr}v${bh - 2 * rr}a${rr},${rr} 0 0 1 ${-rr},${rr}h${-(w - rr)}z`; };
     svg.append("path").attr("d", p(ex + 1, ew - 1, false)).attr("fill", css("--pos"));
     svg.append("path").attr("d", p(ex - 1, iw - 1, true)).attr("fill", css("--neg"));
-    const net = r.e - r.i;
-    svg.append("text").attr("x", W - 4).attr("y", yy + rowH / 2 + 4).attr("text-anchor", "end").style("fill", css("--ink2")).text((net >= 0 ? "+" : "−") + nf0.format(Math.abs(net)));
+    const nt = r.e - r.i;
+    svg.append("text").attr("x", W - 4).attr("y", yy + rowH / 2 + 4).attr("text-anchor", "end").style("fill", css("--ink2")).text((nt >= 0 ? "+" : "−") + fmt.format(Math.abs(nt)));
     svg.append("rect").attr("x", 0).attr("y", yy).attr("width", W).attr("height", rowH).attr("fill", "transparent")
       .on("pointermove pointerdown", ev => { tip.textContent = ""; const h = document.createElement("div"); h.className = "t"; h.textContent = r.n; tip.appendChild(h);
-        [[css("--pos"), nf1.format(r.e), "GWh Export"], [css("--neg"), nf1.format(r.i), "GWh Import"], ["transparent", (net >= 0 ? "+" : "−") + nf1.format(Math.abs(net)), "GWh netto"]].forEach(([c, v, n]) => { const d = document.createElement("div"); d.className = "r"; const i = document.createElement("i"); i.style.background = c; const b = document.createElement("b"); b.textContent = v; const s = document.createElement("span"); s.textContent = n; d.append(i, b, s); tip.appendChild(d); });
+        [[css("--pos"), fmtT.format(r.e), unit + " Export"], [css("--neg"), fmtT.format(r.i), unit + " Import"], ["transparent", (nt >= 0 ? "+" : "−") + fmtT.format(Math.abs(nt)), unit + " netto"]].forEach(([c, v, n]) => { const d = document.createElement("div"); d.className = "r"; const i = document.createElement("i"); i.style.background = c; const b = document.createElement("b"); b.textContent = v; const s = document.createElement("span"); s.textContent = n; d.append(i, b, s); tip.appendChild(d); });
         tip.style.opacity = 1; const [px] = d3.pointer(ev, el); let left = px + 12; if (left + tip.offsetWidth > W) left = px - tip.offsetWidth - 12; tip.style.left = Math.max(0, left) + "px"; tip.style.top = Math.max(0, yy - 10) + "px"; })
       .on("pointerleave", () => tip.style.opacity = 0);
   });
   svg.append("text").attr("x", W - 4).attr("y", Hh - 6).attr("text-anchor", "end").text("netto");
   const tb = document.getElementById("ctyTable"); tb.innerHTML = "<tr><th>Land</th><th>Export</th><th>Import</th><th>Netto</th></tr>";
-  rows.forEach(r => { const t = tb.insertRow(); t.insertCell().textContent = r.n; t.insertCell().textContent = nf1.format(r.e); t.insertCell().textContent = nf1.format(r.i); t.insertCell().textContent = (r.e - r.i >= 0 ? "+" : "−") + nf1.format(Math.abs(r.e - r.i)); });
+  rows.forEach(r => { const t = tb.insertRow(); t.insertCell().textContent = r.n; t.insertCell().textContent = fmtT.format(r.e); t.insertCell().textContent = fmtT.format(r.i); t.insertCell().textContent = (r.e - r.i >= 0 ? "+" : "−") + fmtT.format(Math.abs(r.e - r.i)); });
 }
 
 /* ---------- Merit Order ---------- */
@@ -807,7 +971,7 @@ function setTab(t) {
 }
 document.getElementById("tabs").addEventListener("click", ev => { const b = ev.target.closest(".ed-tab"); if (!b) return; if (location.hash.slice(1) !== b.dataset.tab) location.hash = b.dataset.tab; else setTab(b.dataset.tab); });
 window.addEventListener("hashchange", () => setTab(location.hash.slice(1)));
-document.getElementById("range").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; range = +b.dataset.r;
+document.getElementById("range").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; range = isNaN(+b.dataset.r) ? b.dataset.r : +b.dataset.r;
   document.querySelectorAll("#range button").forEach(x => x.setAttribute("aria-pressed", x === b)); if (D) RENDER[tab](); });
 ["pGas", "pCo2", "pCoal"].forEach(id => document.getElementById(id).addEventListener("input", () => renderMO()));
 document.getElementById("moHour").addEventListener("input", renderMOHour);
