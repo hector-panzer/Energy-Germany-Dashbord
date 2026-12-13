@@ -1,31 +1,37 @@
-Lauf gestartet 2026-12-12T09:00:54.297273+00:00
+Lauf gestartet 2026-12-13T09:21:15.008399+00:00
 Netzgeometrie: aktuell (jünger als eine Woche), übersprungen
 Ortsindex: 14710 Namen
 JAO laden …
-  JAO 2026-12-05: 397 Viertelstunden-Einträge, 17 bindende Engpässe, 6 mit Kartenposition
   JAO 2026-12-06: 508 Viertelstunden-Einträge, 24 bindende Engpässe, 13 mit Kartenposition
   JAO 2026-12-07: 418 Viertelstunden-Einträge, 32 bindende Engpässe, 18 mit Kartenposition
   JAO 2026-12-08: 318 Viertelstunden-Einträge, 26 bindende Engpässe, 11 mit Kartenposition
   JAO 2026-12-09: 680 Viertelstunden-Einträge, 41 bindende Engpässe, 17 mit Kartenposition
   JAO 2026-12-10: 367 Viertelstunden-Einträge, 15 bindende Engpässe, 7 mit Kartenposition
   JAO 2026-12-11: 339 Viertelstunden-Einträge, 17 bindende Engpässe, 9 mit Kartenposition
+  JAO 2026-12-12: 238 Viertelstunden-Einträge, 15 bindende Engpässe, 7 mit Kartenposition
 Redispatch laden …
-  Redispatch 2026-12-05–2026-12-11: 573 Maßnahmen, Tage mit Daten: ['2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11']
-  gespeichert netze.json: 0.20 MB
+  Redispatch 2026-12-06–2026-12-12: 621 Maßnahmen, Tage mit Daten: ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12']
+  gespeichert netze.json: 0.21 MB
 
 == Redispatch: Zuordnung der Anlagen ==
   50H BASF Schwarzheide  ->  BASF Schwarzheide (51.48, 13.87)
   50H Berlin Lichterfelde  ->  Heizkraftwerk Lichterfelde (52.4253, 13.3097)
   50H Berlin Marzahn  ->  Umspannwerk Marzahn (52.5358, 13.524)
   50H Bernburg  ->  Umspannwerk Bernburg Nord (51.8029, 11.7526)
+  50H Halle-Trotha HKW  ->  Heizkraftwerk Halle-Trotha (51.5237, 11.9433)
   50H Hamburg Tiefstack 2 HKW SK  ->  Kraftwerk Tiefstack (53.5271, 10.0663)
   50H Hamburg Wedel1  ->  Heizkraftwerk Wedel (53.57, 9.72)
   50H Neubrandenburg GuD  ->  Umspannwerk Neubrandenburg (53.5701, 13.28)
+  50H OWP Baltic 1+2  ->  Offshore-Windparks EnBW Baltic 1 und 2 (54.7, 12.75)
+  50H OWP Windanker  ->  Windanker (54.8949, 14.0204)
   50H Rostock Marienehe  ->  Rostock Marienehe Power Plant (54.1278, 12.0838)
   50H Stralsund BHKW+PtH  ->  Umformerwerk Stralsund (54.2864, 13.0903)
   50H UW Schönewalde  ->  UW Schönewalde (51.8286, 13.1572)
   50H_AVA_CR_FOE  ->  Netzgebiet Avacon (Sachsen-Anhalt) (52.0, 11.6)
+  50H_AVA_CR_STW  ->  Netzgebiet Avacon (Sachsen-Anhalt) (52.0, 11.6)
   50H_AVA_CR_WOL  ->  Netzgebiet Avacon (Sachsen-Anhalt) (52.0, 11.6)
+  50H_EDIS_CR_GUE_Nord  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
+  50H_EDIS_CR_PE  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
   50H_MNS_CR_KLM  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
   50H_MNS_CR_LAU_Nord  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
   50H_MNS_CR_LAU_Sued  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
@@ -45,6 +51,8 @@ Redispatch laden …
   Boxberg (Standort)  ->  Kraftwerk Boxberg (51.4197, 14.5649)
   Börse  ->  — kein Ort —
   CHEMIEPARK_MARL_KRAFTWERKE  ->  Kraftwerk 3 Marl (51.6897, 7.0778)
+  CROC Cluster Görries  ->  Umspannwerk Görries (53.6009, 11.371)
+  CROC Cluster Perleberg  ->  Umspannwerk Perleberg (53.0866, 11.8526)
   Datteln_4  ->  Kraftwerk Datteln 4 (51.6316, 7.3406)
   Emsland Block B  ->  Erdgaskraftwerk Emsland (52.4829, 7.3035)
   Emsland Block D  ->  Erdgaskraftwerk Emsland (52.4829, 7.3035)
@@ -85,6 +93,7 @@ Redispatch laden …
   Netzreservekraftwerk GTKW-DA-POOL  ->  Gasturbinen Darmstadt (49.87, 8.65)
   Netzreservekraftwerk HERNE_4  ->  Heizkraftwerk Herne (51.5503, 7.1873)
   Netzreservekraftwerk Weiher C  ->  Kraftwerk Weiher (49.3348, 7.0301)
+  Niederrad 1  ->  Heizkraftwerk Niederrad (50.0855, 8.6283)
   OWP Nordergründe  ->  Nordergründe (53.8345, 8.1684)
   ReserveKW Ingolstadt 3  ->  Kraftwerk Ingolstadt (48.7628, 11.5031)
   ReserveKW Plattling  ->  Kraftwerk Plattling (48.8005, 12.8679)
@@ -152,21 +161,19 @@ Redispatch laden …
   V.Kapusany - Mukachevo (WPS)   (gelesen als ['Kapusany', 'Mukachevo'])
   Wien Suedost - Gyoer 245   (gelesen als ['Wien Suedost', 'Gyoer'])
 == JAO: Zuordnung ==
+  TR Rosiori 400/220 1  ->  []
   Altheim - Sittling 219  ->  ['Umspannwerk Altheim', 'Umspannwerk Sittling']
   Altheim - Sittling 220  ->  ['Umspannwerk Altheim', 'Umspannwerk Sittling']
-  TR Rosiori 400/220 1  ->  []
+  Levice - God  ->  []
   Mikulowa PST1  ->  []
   V.Dur - Levice 1  ->  []
-  Nosovice - Varin  ->  []
-  Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
-  Wielopole - Nosovice  ->  ['Stacja elektroenergetyczna 400/220/110kV „SE Wielopole”', 'Nošovice']
-  Krimpen a/d IJssel - Geertruidenberg 380 Wit  ->  ['380 kV Krimpen a/d IJssel', '380 kV Geertruidenberg']
-  Paks - Sandorfalva  ->  []
-  Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
-  Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
-  External Constraint DE_AL_import  ->  []
-  Levice - God  ->  []
-  Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
   V.Kapusany - Mukachevo (WPS)  ->  []
-  Rilland - Zandvliet 380 Grey/29  ->  ['380 kV Rilland', 'Zandvliet']
-Fertig in 46 s
+  L 400kV N0 1 CREYS-ST-VULBAS-OUEST  ->  ['Poste électrique de Creys-Malville']
+  Maasbracht - Oberzier 380 white  ->  ['380 kV Maasbracht', 'Station Oberzier']
+  External Constraint DE_AL_import  ->  []
+  Kainachtal - Maribor 473  ->  []
+  L 400kV N0 2 CREYS-ST-VULBAS-OUEST  ->  ['Poste électrique de Creys-Malville']
+  Maasbracht - Siersdorf 380 black  ->  ['380 kV Maasbracht', 'Siersdorf']
+  Diele - Meeden SCHWARZ  ->  ['Diele', '380 kV Meeden']
+  External Constraint BE_AL_export  ->  []
+Fertig in 42 s
