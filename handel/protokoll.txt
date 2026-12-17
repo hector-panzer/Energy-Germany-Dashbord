@@ -1,6 +1,8 @@
-Handelsmix: lade 2026-12-04 bis 2026-12-15
-  keine Erzeugungsdaten für Dänemark 2026-12-04 – 2026-12-07 (Import wird als „unbekannt“ gezählt)
-   2026-12-04 bis 2026-12-07 : 4 Tage
-  HTTP 429 /public_power be 2026-12-08 – warte 60 s
-  keine Erzeugungsdaten für Dänemark 2026-12-08 – 2026-12-15 (Import wird als „unbekannt“ gezählt)
-   2026-12-08 bis 2026-12-15 : 8 Tage
+Handelsmix: lade 2026-12-05 bis 2026-12-16
+  keine Erzeugungsdaten für Dänemark 2026-12-05 – 2026-12-08 (Import wird als „unbekannt“ gezählt)
+  HTTP 429 /public_power lu 2026-12-05 – warte 60 s
+   2026-12-05 bis 2026-12-08 : 4 Tage
+  HTTP 429 /public_power ch 2026-12-09 – warte 60 s
+  keine Erzeugungsdaten für Dänemark 2026-12-09 – 2026-12-16 (Import wird als „unbekannt“ gezählt)
+  HTTP 429 /public_power pl 2026-12-09 – warte 60 s
+   2026-12-09 bis 2026-12-16 : 8 Tage
