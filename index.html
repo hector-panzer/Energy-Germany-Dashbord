@@ -740,8 +740,9 @@ function drawPriceLong(V) {
 }
 function drawPriceShort() {
   document.getElementById("priceSub").textContent = "Deutschland/Luxemburg, je Viertelstunde, in €/MWh";
-  const pq = D.price_qh; const [a] = rangeIdx();
-  const tStart = T[a]; const qa = Math.round((tStart - pq.t0) / Q); const qb = pq.values.length - 1;
+  const pq = D.price_qh;
+  // Preise liegen oft länger vor als Winddaten: Zeitraum an der letzten Netzlast-Stunde ausrichten
+  const tStart = Math.max(pq.t0, (D.loadEnd || T[N - 1]) - range * H); const qa = Math.round((tStart - pq.t0) / Q); const qb = pq.values.length - 1;
   const qi = d3.range(qa, qb + 1); const vals = qi.map(i => pq.values[i]).filter(v => v != null);
   // tiles
   const tiles = document.getElementById("priceTiles"); tiles.textContent = "";
@@ -990,7 +991,7 @@ document.getElementById("range").addEventListener("click", ev => { const b = ev.
   document.querySelectorAll("#range button").forEach(x => x.setAttribute("aria-pressed", x === b)); if (D) RENDER[tab](); });
 ["pGas", "pCo2", "pCoal"].forEach(id => document.getElementById(id).addEventListener("input", () => renderMO()));
 document.getElementById("moHour").addEventListener("input", renderMOHour);
-document.getElementById("reload").addEventListener("click", () => { try { localStorage.removeItem("ed-cache"); } catch (e) {} location.reload(); });
+document.getElementById("reload").addEventListener("click", () => { try { localStorage.removeItem("ed-cache-2"); } catch (e) {} location.reload(); });
 let rz; let lastW = window.innerWidth; window.addEventListener("resize", () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rz); rz = setTimeout(() => D && tab !== "netze" && RENDER[tab](), 150); });
 if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => D && tab !== "netze" && RENDER[tab]());
 
@@ -1006,8 +1007,8 @@ async function weeks(id, region, res, stamps) {
   return m;
 }
 async function loadLive() {
-  const idxH = (await getJSON(`${SMARD}410/DE/index_hour.json`)).timestamps.slice(-3);
-  const idxQ = (await getJSON(`${SMARD}4169/DE-LU/index_quarterhour.json`)).timestamps.slice(-3);
+  const idxH = (await getJSON(`${SMARD}410/DE/index_hour.json`)).timestamps.slice(-4);
+  const idxQ = (await getJSON(`${SMARD}4169/DE-LU/index_quarterhour.json`)).timestamps.slice(-4);
   const keys = Object.keys(HOURLY_IDS);
   const [maps, pq, cty] = await Promise.all([
     Promise.all(keys.map(k => weeks(HOURLY_IDS[k], "DE", "hour", idxH))),
@@ -1015,8 +1016,11 @@ async function loadLive() {
     Promise.all(Object.values(COUNTRY_IDS).map(([e, i]) => Promise.all([weeks(e, "DE", "hour", idxH), weeks(i, "DE", "hour", idxH)])))
   ]);
   const M = {}; keys.forEach((k, j) => M[k] = maps[j]);
-  let last = 0; M.netzlast.forEach((v, t) => { if (v != null && t > last) last = t; });
-  if (!last) throw new Error("keine Netzlast-Daten");
+  // Ende = letzte Stunde, für die Netzlast, Wind und Photovoltaik alle vorliegen
+  const lastOf = m => { let l = 0; m.forEach((v, t) => { if (v != null && t > l) l = t; }); return l; };
+  const ends = ["netzlast", "wind_on", "wind_off", "pv"].map(k => lastOf(M[k]));
+  const last = Math.min(...ends), loadEnd = ends[0];
+  if (!last) throw new Error("Netzlast-, Wind- oder PV-Daten fehlen");
   const n = 8 * 24 + 1, t0 = last - (n - 1) * H;
   const hourly = {}; keys.forEach(k => { hourly[k] = d3.range(n).map(i => { const v = M[k].get(t0 + i * H); return v == null ? null : Math.round(v); }); });
   let lastq = 0; pq.forEach((v, t) => { if (v != null && t > lastq) lastq = t; });
@@ -1025,7 +1029,7 @@ async function loadLive() {
   const countries = Object.keys(COUNTRY_IDS).map((name, j) => { const [me, mi] = cty[j]; let e24 = 0, i24 = 0, e7 = 0, i7 = 0;
     for (let k = 0; k < n - 1; k++) { const t = t0 + (k + 1) * H; const ev = me.get(t) || 0, iv = mi.get(t) || 0; if (k >= n - 1 - 168) { e7 += ev; i7 += iv; } if (k >= n - 1 - 24) { e24 += ev; i24 += iv; } }
     return [name, Math.round(e24), Math.round(-i24), Math.round(e7), Math.round(-i7)]; });
-  return { stand: new Date().toISOString(), live: true, t0, n, hourly, price_qh: { t0, step: Q, values }, countries };
+  return { stand: new Date().toISOString(), live: true, t0, n, loadEnd, hourly, price_qh: { t0, step: Q, values }, countries };
 }
 function start(d, note) {
   prep(d);
@@ -1037,12 +1041,12 @@ function start(d, note) {
 }
 (async () => {
   document.getElementById("stand").textContent = "Lade aktuelle Daten von SMARD …";
-  let cached = null; try { cached = JSON.parse(localStorage.getItem("ed-cache") || "null"); } catch (e) {}
+  let cached = null; try { cached = JSON.parse(localStorage.getItem("ed-cache-2") || "null"); } catch (e) {}
   if (cached && Date.now() - Date.parse(cached.stand) < 20 * 60 * 1000) { start(cached); return; }
   if (cached) start(cached); // sofort etwas zeigen, dann aktualisieren
   try {
     const d = await loadLive();
-    try { localStorage.setItem("ed-cache", JSON.stringify(d)); } catch (e) {}
+    try { localStorage.setItem("ed-cache-2", JSON.stringify(d)); } catch (e) {}
     start(d);
   } catch (err) {
     console.error(err);
