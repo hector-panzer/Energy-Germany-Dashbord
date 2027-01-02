@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <title>Energie-Dashboard Deutschland</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="netze.js?v=20261212a" defer></script>
+<script src="netze.js?v=20270102b" defer></script>
 <script src="handel.js?v=20261212a" defer></script>
 <style>
 .ed {
@@ -20,7 +20,7 @@
   --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10); --wash: rgba(11,11,11,0.04);
   --c-wind: #2a78d6; --c-pv: #eb6834; --c-wasser: #1baf7a; --c-bio: #eda100;
   --c-gas: #e87ba4; --c-stein: #6250d6; --c-braun: #e34948; --c-sonst: #9a9893;
-  --c-kern: #0e8a9a; --c-unbek: #d6d4cd;
+  --c-kern: #0e8a9a; --c-unbek: #d6d4cd; --c-ev: #00899c;
   --c-load: #0b0b0b; --c-resid: #6250d6; --pos: #2a78d6; --neg: #e34948; --good: #006300;
 }
 @media (prefers-color-scheme: dark) {
@@ -30,7 +30,7 @@
     --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
     --c-wind: #3987e5; --c-pv: #d95926; --c-wasser: #199e70; --c-bio: #c98500;
     --c-gas: #d55181; --c-stein: #9085e9; --c-braun: #e66767; --c-sonst: #75736e;
-    --c-kern: #2db3c4; --c-unbek: #4a4945;
+    --c-kern: #2db3c4; --c-unbek: #4a4945; --c-ev: #12a594;
     --c-load: #f0efec; --c-resid: #9085e9; --pos: #3987e5; --neg: #e66767; --good: #0ca30c;
   }
 }
@@ -40,7 +40,7 @@
   --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
   --c-wind: #3987e5; --c-pv: #d95926; --c-wasser: #199e70; --c-bio: #c98500;
   --c-gas: #d55181; --c-stein: #9085e9; --c-braun: #e66767; --c-sonst: #75736e;
-  --c-kern: #2db3c4; --c-unbek: #4a4945;
+  --c-kern: #2db3c4; --c-unbek: #4a4945; --c-ev: #12a594;
     --c-load: #f0efec; --c-resid: #9085e9; --pos: #3987e5; --neg: #e66767; --good: #0ca30c;
 }
 html, body { margin: 0; }
@@ -141,6 +141,17 @@ html, body { margin: 0; }
 .ed-pop b { color: var(--ink); }
 .ed-pop .ed-pop-x { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border: 0; border-radius: 6px; background: transparent; color: var(--ink2); font-size: 18px; line-height: 1; cursor: pointer; }
 .ed-pop .ed-pop-x:hover { background: var(--wash); }
+/* ---------- Szenario ---------- */
+.ed .sz-h { display: flex; align-items: center; }
+.ed .sz-share { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; }
+.ed .sz-share output { font-size: 40px; font-weight: 650; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ed .sz-share label { color: var(--ink2); }
+.ed #szShare { margin: 12px 0 0; height: 28px; }
+.ed .sz-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+.ed .sz-opt { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 14px; }
+.ed .sz-opt > div > .lab { display: flex; align-items: center; color: var(--ink2); font-size: 13px; margin-bottom: 5px; }
+.ed #p-szenario .ed-tip .hint { grid-column: 1 / -1; font-size: 11px; color: var(--muted); }
+.ed #szTable tr.on td { font-weight: 620; background: var(--wash); }
 /* ---------- Netze ---------- */
 .nz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 14px; margin-bottom: 10px; }
 .nz-top h2 { display: flex; align-items: center; }
@@ -233,6 +244,7 @@ html, body { margin: 0; }
   <button class="ed-tab" role="tab" data-tab="handel">Import/Export</button>
   <button class="ed-tab" role="tab" data-tab="meritorder">Merit Order</button>
   <button class="ed-tab" role="tab" data-tab="netze">Netze</button>
+  <button class="ed-tab" role="tab" data-tab="szenario">Szenario</button>
 </nav>
 
 <div class="ed-row" id="rangeRow">
@@ -421,6 +433,41 @@ html, body { margin: 0; }
     </div>
   </div>
   <p class="muted">Quellen: Leitungen und Standorte © OpenStreetMap-Mitwirkende (ODbL), Ländergrenzen: Natural Earth; Engpässe und Grenzkapazitäten: JAO Publication Tool (Region Core); Redispatch: netztransparenz.de (Übertragungsnetzbetreiber); Grenzflüsse und Preise: SMARD.de. Die Netzdaten werden einmal täglich aktualisiert.</p>
+</section>
+
+<!-- SZENARIO -->
+<section id="p-szenario" data-panel="szenario" hidden>
+  <div class="ed-card">
+    <h2 class="sz-h">Was wäre, wenn mehr Autos elektrisch fahren? <button type="button" class="ed-i" data-info="szrechnung" aria-label="Erklärung: Rechnung und Annahmen">i</button></h2>
+    <p class="sub">Die echten Werte der letzten Tage, ergänzt um den Ladestrom zusätzlicher E-Autos</p>
+    <div class="sz-share"><output id="szShareO" for="szShare"></output><label for="szShare">der Pkw-Kilometer elektrisch</label></div>
+    <input type="range" id="szShare" min="4" max="100" step="1" value="50">
+    <div class="sz-ends"><span>heute ca. 4 %</span><span>100 %</span></div>
+    <div class="sz-opt">
+      <div><div class="lab">Wann wird geladen? <button type="button" class="ed-i" data-info="szladen" aria-label="Erklärung: Ladezeiten">i</button></div>
+        <div class="ed-seg" id="szMode" role="group" aria-label="Ladezeit"><button data-m="abends" aria-pressed="true">abends</button><button data-m="gleich" aria-pressed="false">gleichmäßig</button><button data-m="mittags" aria-pressed="false">mittags</button></div></div>
+      <div><div class="lab">Zeitraum</div>
+        <div class="ed-seg" id="szSpan" role="group" aria-label="Zeitraum"><button data-h="24" aria-pressed="false">24 h</button><button data-h="168" aria-pressed="true">7 Tage</button></div></div>
+    </div>
+  </div>
+  <div class="ed-tiles" id="szTiles"></div>
+  <div class="ed-card">
+    <h2>Residuallast</h2>
+    <p class="sub">In GW. Was nach Abzug von Wind und Sonne noch gedeckt werden muss.</p>
+    <div class="ed-legend" id="szResLegend"></div>
+    <div class="ed-chart" id="szResChart"></div>
+  </div>
+  <div class="ed-card">
+    <h2>Netzlast</h2>
+    <p class="sub">In GW. Der gesamte Stromverbrauch aus dem öffentlichen Netz.</p>
+    <div class="ed-legend" id="szLoadLegend"></div>
+    <div class="ed-chart" id="szLoadChart"></div>
+  </div>
+  <div class="ed-card">
+    <h2>Was die Ladezeit ausmacht</h2>
+    <p class="sub" id="szTableSub"></p>
+    <table id="szTable"></table>
+  </div>
 </section>
 
 <p class="muted" style="margin-top:18px"><button id="reload" class="ed-tab" style="font-size:13px;padding:5px 11px">Neu laden</button></p>
@@ -975,8 +1022,72 @@ function renderMOHour() {
   const s2 = document.createElement("span"); const i2 = document.createElement("i"); i2.className = "line"; i2.style.background = "var(--ink2)"; s2.append(i2, document.createTextNode("tatsächliche Erzeugung in DE")); lg.appendChild(s2);
 }
 
+/* ---------- Szenario: mehr elektrische Pkw-Kilometer ---------- */
+const EV = {
+  km: 562.3e9,       // Pkw-Kilometer 2025 (Kraftfahrt-Bundesamt)
+  kwhPerKm: 0.20,    // typischer Verbrauch, Größenordnung ADAC Ecotest
+  today: 0.04,       // schon heute elektrisch (Schätzung: 1,84 Mio. E-Autos im Jahresmittel x 11.312 km), steckt bereits in der Netzlast
+  // Annahme: Anteil der Tagesmenge je Stunde (0 bis 23 Uhr) in Prozent, Summe 100
+  evening: [4, 2.5, 1.5, 1, 0.5, 0.5, 1, 1.5, 2, 2, 2, 2, 2.5, 3, 4, 5, 7, 9, 11, 11, 9.5, 7.5, 6, 4]
+};
+const EV_MODES = {
+  abends: { name: "abends", f: h => EV.evening[h] / 100 },
+  gleich: { name: "gleichmäßig", f: () => 1 / 24 },
+  mittags: { name: "mittags", f: h => EV.evening[(h + 6) % 24] / 100 } // gleiche Kurve, 6 Stunden früher
+};
+let szMode = "abends", szSpan = 168;
+const evDayMWh = share => Math.max(0, share - EV.today) * EV.km * EV.kwhPerKm / 365 / 1000;
+function szCalc(mode, share) {
+  const a = Math.max(0, N - szSpan), day = evDayMWh(share), f = EV_MODES[mode].f;
+  return d3.range(a, N).map(i => { const add = day * f(berlinHour(T[i])), l = G.load[i], r = G.resid[i];
+    return { t: T[i], add, load: l, resid: r, load2: l == null ? null : l + add, resid2: r == null ? null : r + add }; });
+}
+function renderSz() {
+  const share = +document.getElementById("szShare").value / 100, rows = szCalc(szMode, share), day = evDayMWh(share);
+  const pct = nf0.format(share * 100) + " %";
+  document.getElementById("szShareO").textContent = pct;
+  document.getElementById("szShare").setAttribute("aria-valuetext", pct + " der Pkw-Kilometer elektrisch");
+  const ok = rows.filter(r => r.load != null), okR = rows.filter(r => r.resid != null);
+  if (!ok.length || !okR.length) return busy(["szResChart", "szLoadChart"], "Für diesen Zeitraum fehlen Daten.");
+  const avgDay = d3.mean(ok, r => r.load) * 24;
+  const tiles = document.getElementById("szTiles"); tiles.textContent = "";
+  const was = v => "tatsächlich " + GW(v) + " GW";
+  priceTile(tiles, "Zusätzlicher Strom pro Tag", (day > 0 ? "+" : "") + nf0.format(day / 1000), day > 0 ? "+" + nf0.format(day / avgDay * 100) + " % Verbrauch, " + nf0.format(day * 365 / 1e6) + " TWh im Jahr" : "schon in der Netzlast enthalten", "GWh");
+  priceTile(tiles, "Höchste Netzlast", GW(d3.max(ok, r => r.load2)), was(d3.max(ok, r => r.load)), "GW");
+  priceTile(tiles, "Höchste Residuallast", GW(d3.max(okR, r => r.resid2)), was(d3.max(okR, r => r.resid)), "GW");
+  priceTile(tiles, "Niedrigste Residuallast", GW(d3.min(okR, r => r.resid2)), was(d3.min(okR, r => r.resid)), "GW");
+  // gleiche Skala für alle Reglerstellungen und Ladezeiten, damit man die Veränderung sieht
+  const full = Object.keys(EV_MODES).flatMap(m => szCalc(m, 1));
+  szChart("szResChart", "szResLegend", rows, "resid", "Residuallast", "--c-resid", full);
+  szChart("szLoadChart", "szLoadLegend", rows, "load", "Netzlast", "--c-load", full);
+  document.getElementById("szTableSub").textContent = "Residuallast bei " + pct + " elektrischen Kilometern, " + (szSpan === 24 ? "letzte 24 Stunden" : "letzte 7 Tage") + ", in GW";
+  const tb = document.getElementById("szTable"); tb.innerHTML = "<tr><th>Ladezeit</th><th>höchste</th><th>niedrigste</th></tr>";
+  const row = (n, hi, lo, on) => { const r = tb.insertRow(); if (on) r.className = "on"; r.insertCell().textContent = n; r.insertCell().textContent = GW(hi); r.insertCell().textContent = GW(lo); };
+  row("tatsächliche Werte", d3.max(okR, r => r.resid), d3.min(okR, r => r.resid));
+  Object.keys(EV_MODES).forEach(m => { const c = szCalc(m, share).filter(r => r.resid2 != null); row(EV_MODES[m].name, d3.max(c, r => r.resid2), d3.min(c, r => r.resid2), m === szMode); });
+}
+function szChart(id, legendId, rows, k, name, color, full) {
+  const k2 = k + "2", lg = document.getElementById(legendId); lg.textContent = "";
+  [["tatsächlich", color], ["mit E-Autos", "--c-ev"]].forEach(([n, c]) => { const s = document.createElement("span"), i = document.createElement("i"); i.className = "line"; i.style.background = `var(${c})`; s.append(i, document.createTextNode(n)); lg.appendChild(s); });
+  const lo = Math.min(0, d3.min(rows, r => r[k])), hi = d3.max(full, r => r[k2]);
+  timeChart(document.getElementById(id), {
+    xDomain: [rows[0].t, rows[rows.length - 1].t], yDomain: [lo, hi], yFmt: v => nf0.format(v / 1000),
+    draw(g, x, y) {
+      const def = r => r[k] != null, cv = d3.curveMonotoneX;
+      g.append("path").datum(rows).attr("fill", css("--c-ev")).attr("fill-opacity", 0.18).attr("d", d3.area().defined(def).x(r => x(r.t)).y0(r => y(r[k])).y1(r => y(r[k2])).curve(cv));
+      [[k2, "--c-ev"], [k, color]].forEach(([q, c]) => g.append("path").datum(rows).attr("fill", "none").attr("stroke", css(c)).attr("stroke-width", 2).attr("stroke-linejoin", "round").attr("d", d3.line().defined(def).x(r => x(r.t)).y(r => y(r[q])).curve(cv)));
+    },
+    hover(t) { const r = rows[Math.max(0, Math.min(rows.length - 1, Math.round((t - rows[0].t) / H)))];
+      return { t: r.t, title: fFull.format(r.t) + " Uhr · GW", rows: [{ c: css("--c-ev"), v: GW(r[k2]), n: "mit E-Autos" }, { c: css(color), v: GW(r[k]), n: "tatsächlich" }, { c: "transparent", v: "+" + GW(r.add), n: "mehr Ladestrom" }], dots: [{ v: r[k2], c: css("--c-ev") }, { v: r[k], c: css(color) }] }; }
+  });
+}
+function szSeg(id, set) { document.getElementById(id).addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; set(b); document.querySelectorAll("#" + id + " button").forEach(x => x.setAttribute("aria-pressed", x === b)); if (D) renderSz(); }); }
+szSeg("szMode", b => szMode = b.dataset.m);
+szSeg("szSpan", b => szSpan = +b.dataset.h);
+document.getElementById("szShare").addEventListener("input", () => { if (D) renderSz(); });
+
 /* ---------- tabs, range, resize ---------- */
-const RENDER = { ueberblick: renderOverview, erzeugung: renderGen, preise: renderPrice, residuallast: renderRes, handel: renderTrade, meritorder: renderMO, netze: () => window.NetzeTab && window.NetzeTab.show() };
+const RENDER = { ueberblick: renderOverview, erzeugung: renderGen, preise: renderPrice, residuallast: renderRes, handel: renderTrade, meritorder: renderMO, netze: () => window.NetzeTab && window.NetzeTab.show(), szenario: renderSz };
 function setTab(t) {
   if (!RENDER[t]) t = "ueberblick"; tab = t;
   document.querySelectorAll(".ed-tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
