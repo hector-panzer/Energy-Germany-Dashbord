@@ -1,17 +1,17 @@
-Lauf gestartet 2027-01-01T15:59:24.387711+00:00
+Lauf gestartet 2027-01-02T14:46:09.907523+00:00
 Netzgeometrie: aktuell (jünger als eine Woche), übersprungen
 Ortsindex: 14827 Namen
 JAO laden …
-  JAO 2026-12-25: 190 Viertelstunden-Einträge, 6 bindende Engpässe, 3 mit Kartenposition
   JAO 2026-12-26: 192 Viertelstunden-Einträge, 9 bindende Engpässe, 6 mit Kartenposition
   JAO 2026-12-27: 501 Viertelstunden-Einträge, 16 bindende Engpässe, 7 mit Kartenposition
   JAO 2026-12-28: 567 Viertelstunden-Einträge, 19 bindende Engpässe, 9 mit Kartenposition
   JAO 2026-12-29: 522 Viertelstunden-Einträge, 17 bindende Engpässe, 8 mit Kartenposition
   JAO 2026-12-30: 495 Viertelstunden-Einträge, 23 bindende Engpässe, 13 mit Kartenposition
   JAO 2026-12-31: 487 Viertelstunden-Einträge, 17 bindende Engpässe, 10 mit Kartenposition
+  JAO 2027-01-01: 442 Viertelstunden-Einträge, 18 bindende Engpässe, 14 mit Kartenposition
 Redispatch laden …
-  Redispatch 2026-12-25–2026-12-31: 459 Maßnahmen, Tage mit Daten: ['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31']
-  gespeichert netze.json: 0.17 MB
+  Redispatch 2026-12-26–2027-01-01: 513 Maßnahmen, Tage mit Daten: ['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01']
+  gespeichert netze.json: 0.19 MB
 
 == Redispatch: Zuordnung der Anlagen ==
   50H BASF Schwarzheide  ->  BASF Schwarzheide (51.48, 13.87)
@@ -35,6 +35,9 @@ Redispatch laden …
   50H_EDIS_CR_PAS  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
   50H_EDIS_CR_SOW_Sued  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
   50H_EDIS_CR_WU_NORD  ->  Netzgebiet E.DIS (Brandenburg, Mecklenburg-Vorpommern) (53.1, 13.4)
+  50H_MNS_CR_KLM  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
+  50H_MNS_CR_LAU_Nord  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
+  50H_MNS_CR_LAU_Sued  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
   50H_MNS_CR_PUL  ->  Netzgebiet MITNETZ Strom (Sachsen, Sachsen-Anhalt, Süd-Brandenburg) (51.35, 12.6)
   50H_TEN_CR_M1_EI  ->  Netzgebiet TEN (Thüringen) (50.9, 11.0)
   50H_TEN_CR_M2_VIB  ->  Netzgebiet TEN (Thüringen) (50.9, 11.0)
@@ -133,20 +136,21 @@ Redispatch laden …
   V.Kapusany - Mukachevo (WPS)   (gelesen als ['Kapusany', 'Mukachevo'])
 == JAO: Zuordnung ==
   External Constraint PL_SE4_SwePol_import  ->  []
-  TR Rosiori 400/220 1  ->  []
-  L 400kV N0 2 CREYS-ST-VULBAS-OUEST  ->  ['Poste électrique de Creys-Malville']
   Buettel - Wilster/W WILW RT  ->  ['Umspannwerk Büttel', 'Umspannwerk Wilster']
-  L 400kV N0 1 CREYS-ST-VULBAS-OUEST  ->  ['Poste électrique de Creys-Malville']
-  Mikulowa PST1  ->  []
   Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
-  Pleinting - St. Peter 258  ->  ['Umspannwerk Pleinting', 'Umspannwerk St. Peter']
-  Altheim - Sittling 219  ->  ['Umspannwerk Altheim', 'Umspannwerk Sittling']
-  Altheim - Sittling 220  ->  ['Umspannwerk Altheim', 'Umspannwerk Sittling']
+  L 400kV N0 2 CREYS-ST-VULBAS-OUEST  ->  ['Poste électrique de Creys-Malville']
   Buettel - Wilster/W WILW GE  ->  ['Umspannwerk Büttel', 'Umspannwerk Wilster']
   Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
-  Diele - Meeden 380 Black  ->  ['Diele', '380 kV Meeden']
-  External Constraint BE_AL_import  ->  []
+  Mikulowa PST1  ->  []
+  L 400kV N0 1 CREYS-ST-VULBAS-OUEST  ->  ['Poste électrique de Creys-Malville']
+  Altheim - Sittling 219  ->  ['Umspannwerk Altheim', 'Umspannwerk Sittling']
+  Pleinting - St. Peter 258  ->  ['Umspannwerk Pleinting', 'Umspannwerk St. Peter']
+  Altheim - Sittling 220  ->  ['Umspannwerk Altheim', 'Umspannwerk Sittling']
+  Wielopole - Nosovice  ->  ['Stacja elektroenergetyczna 400/220/110kV „SE Wielopole”', 'Nošovice']
+  Diele - Meeden SCHWARZ  ->  ['Diele', '380 kV Meeden']
+  Maasbracht - Oberzier 380 white  ->  ['380 kV Maasbracht', 'Station Oberzier']
   External Constraint DE_AL_import  ->  []
-  Levice - God  ->  []
+  Strass - Thaur 273B  ->  ['Schaltwerk Strass', 'Umspannwerk Thaur']
+  Brunsbuettel - Buettel BUTL BL  ->  ['Umspannwerk Brunsbüttel (TenneT)', 'Umspannwerk Büttel']
   External Constraint DE_AL_export  ->  []
 Fertig in 33 s
